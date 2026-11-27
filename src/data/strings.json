@@ -1,0 +1,44 @@
+{
+  "app": {
+    "name": "Afterglow",
+    "tagline": "After the birth. After the loss. There's still light."
+  },
+  "discreet": {
+    "name": "Notes"
+  },
+  "nav": {
+    "home": "Home",
+    "journey": "My journey",
+    "journeyShort": "Journey",
+    "checkin": "Weekly check-in",
+    "checkinShort": "Check-in",
+    "cards": "Supportive cards",
+    "cardsShort": "Cards",
+    "sayit": "Say it for me",
+    "memory": "Memory space",
+    "help": "Get help",
+    "settings": "Settings",
+    "mainLabel": "Main navigation"
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "themeMode": "Light or night",
+    "light": "Light",
+    "night": "Night",
+    "system": "Follow system",
+    "journey": "Your journey",
+    "journeyBirth": "After birth",
+    "journeyLoss": "After loss",
+    "discreet": "Discreet mode",
+    "discreetHelp": "Shows \"Notes\" as the tab title and logo, and hides journey wording. A web app can't change its icon on your home screen."
+  },
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "back": "Back",
+    "skipToContent": "Skip to content",
+    "notifications": "Notifications"
+  }
+}

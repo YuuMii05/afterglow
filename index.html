@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#FFF8F1" />
+    <meta name="description" content="A gentle, private companion after childbirth or pregnancy loss." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Afterglow</title>
+    <script>
+      // Apply journey / night / discreet before first paint to avoid a theme flash.
+      (function () {
+        try {
+          var p = JSON.parse(localStorage.getItem('afterglow:profile') || '{}');
+          var s = JSON.parse(localStorage.getItem('afterglow:settings') || '{}');
+          var mode = s.themeMode || 'system';
+          var night = mode === 'night' || (mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.dataset.journey = p.journey === 'loss' ? 'loss' : 'birth';
+          root.dataset.mode = night ? 'night' : 'light';
+          if (p.discreet) document.title = 'Notes';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
