@@ -30,18 +30,11 @@
     "breadcrumb": "You are here",
     "result": "Your result",
     "card": "Card",
-    "onThisPage": "On this page",
-    "landingSections": {
-      "top": "Welcome",
-      "why": "Why Afterglow",
-      "how": "How it helps",
-      "journeys": "Two journeys",
-      "privacy": "Private by design",
-      "limits": "Its limits",
-      "begin": "Begin"
-    },
     "step": "Step {n} of {total}",
-    "steps": ["Your story", "Your privacy"]
+    "steps": [
+      "Your story",
+      "Your privacy"
+    ]
   },
   "welcome": {
     "heading": "Some journeys change us. You don't have to go through yours alone.",
@@ -69,72 +62,7 @@
     "next": "Next",
     "previous": "Previous",
     "done": "Got it",
-    "slideOf": "Step {n} of {total}",
-    "scrollCue": "Discover Afterglow",
-    "landing": {
-      "whyEyebrow": "Why Afterglow",
-      "whyHeading": "After a birth, everyone asks about the baby. After a loss, often nobody asks at all.",
-      "whyText": "Many women hide what they feel in the months after childbirth or pregnancy loss, because they're expected to be grateful, or to move on. So they carry it alone, and rarely reach the help they deserve.",
-      "birthLabel": "After childbirth",
-      "birthSaid": ["\"You have a healthy baby, be grateful.\"", "\"It's just the baby blues.\""],
-      "birthFeels": "Guilt for not feeling happy, exhaustion, anxiety, emptiness.",
-      "lossLabel": "After a pregnancy loss",
-      "lossSaid": ["\"It was early.\"", "\"You'll have another one.\""],
-      "lossFeels": "Grief, guilt, loneliness, and a loss that others may not recognise.",
-      "saidLabel": "What people say",
-      "feelsLabel": "What she may feel",
-      "howEyebrow": "How it helps",
-      "howHeading": "Notice. Name. Connect.",
-      "howText": "Afterglow doesn't treat anyone. It helps you recognise what you feel, and reach the people who can help.",
-      "pillars": [
-        {
-          "title": "Notice",
-          "text": "A one-tap daily mood and a short weekly check-in, the Edinburgh Postnatal Depression Scale, help you see how you've really been."
-        },
-        {
-          "title": "Name",
-          "text": "Short, sourced cards explain what you might be feeling, and every result gently points you to a person who can assess it properly."
-        },
-        {
-          "title": "Connect",
-          "text": "Say it for me gives you ready-made words for someone close to you, and Get help shows who you can reach, from your midwife to emergency help."
-        }
-      ],
-      "journeysEyebrow": "Two journeys, one gentle space",
-      "journeysHeading": "It adapts to your story.",
-      "birthJourneyTitle": "After birth",
-      "birthJourneyPoints": [
-        "Warm peach tones",
-        "Cards on baby blues, sleep, intrusive thoughts and asking your partner for help",
-        "A private journal with gentle prompts"
-      ],
-      "lossJourneyTitle": "After loss",
-      "lossJourneyPoints": [
-        "Soft lavender tones, with leaves, stars and light, never babies",
-        "Cards that recognise your loss: it was not your fault, grief has no timeline",
-        "A remembrance space, with reminders before difficult dates only if you choose"
-      ],
-      "privacyEyebrow": "Private by design",
-      "privacyHeading": "Your space. Your choice.",
-      "privacyPoints": [
-        { "title": "No account", "text": "No sign-up and no real name." },
-        { "title": "Stays on this device", "text": "Nothing is sent anywhere. No ads, no trackers." },
-        { "title": "PIN and discreet mode", "text": "Lock the app and show it as \"Notes\" if you prefer." },
-        { "title": "Delete anytime", "text": "Remove everything with one button in Settings." }
-      ],
-      "notEyebrow": "Honest about its limits",
-      "notHeading": "What Afterglow is not",
-      "notPoints": [
-        "It is not a doctor, and it never says \"you have depression\".",
-        "It does not replace your midwife, doctor or psychologist.",
-        "There is no chatbot. If an answer suggests you may not be safe, a calm support screen appears straight away.",
-        "Every card shows its source, so you can see where the information comes from."
-      ],
-      "emergency": "If you are in danger right now, call your local emergency number.",
-      "ctaHeading": "Whenever you're ready.",
-      "ctaText": "It takes a minute to begin, and you can change your choices at any time.",
-      "footerSources": "About this information"
-    }
+    "slideOf": "Step {n} of {total}"
   },
   "story": {
     "heading": "Which journey brings you here?",
@@ -309,12 +237,30 @@
     "wordsButton": "Find the words",
     "noVerifiedEmergency": "We haven't set up verified contacts for your country yet. If you're in danger, call your local emergency number now.",
     "sections": {
-      "midwife": { "title": "Midwife", "guidance": "Contact the midwife who followed your pregnancy, or your local health centre or maternity unit." },
-      "doctor": { "title": "Doctor", "guidance": "Contact your family doctor or the doctor who followed your pregnancy. You can tell them how you've been feeling, just as you would for a physical symptom." },
-      "psychologist": { "title": "Psychologist", "guidance": "Your midwife or doctor can refer you to a psychologist or other mental-health professional, or help you find one near you." },
-      "loss-support": { "title": "Pregnancy-loss support", "guidance": "Ask the hospital or doctor who cared for you about pregnancy-loss support or bereavement services in your area." },
-      "emergency": { "title": "Emergency services", "guidance": "If you or someone else is in danger, call your local emergency number now." },
-      "crisis": { "title": "Crisis helplines", "guidance": "Contact your local emergency services or your doctor." }
+      "midwife": {
+        "title": "Midwife",
+        "guidance": "Contact the midwife who followed your pregnancy, or your local health centre or maternity unit."
+      },
+      "doctor": {
+        "title": "Doctor",
+        "guidance": "Contact your family doctor or the doctor who followed your pregnancy. You can tell them how you've been feeling, just as you would for a physical symptom."
+      },
+      "psychologist": {
+        "title": "Psychologist",
+        "guidance": "Your midwife or doctor can refer you to a psychologist or other mental-health professional, or help you find one near you."
+      },
+      "loss-support": {
+        "title": "Pregnancy-loss support",
+        "guidance": "Ask the hospital or doctor who cared for you about pregnancy-loss support or bereavement services in your area."
+      },
+      "emergency": {
+        "title": "Emergency services",
+        "guidance": "If you or someone else is in danger, call your local emergency number now."
+      },
+      "crisis": {
+        "title": "Crisis helplines",
+        "guidance": "Contact your local emergency services or your doctor."
+      }
     }
   },
   "sayit": {
@@ -394,7 +340,12 @@
     "name": "A name, if you'd like",
     "words": "A few words",
     "symbol": "A small symbol",
-    "symbols": { "leaf": "Leaf", "star": "Star", "light": "Light", "flower": "Flower" },
+    "symbols": {
+      "leaf": "Leaf",
+      "star": "Star",
+      "light": "Light",
+      "flower": "Flower"
+    },
     "remind": "Gently remind me before this date each year",
     "remindHelp": "An in-app note on Home a few days before. Nothing is sent anywhere, and you can turn it off at any time.",
     "remembrancePlaceholder": "Something you'd like to hold on to.",
