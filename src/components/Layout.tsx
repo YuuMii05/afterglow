@@ -32,7 +32,7 @@ export function Layout() {
         </main>
       </div>
       <BottomNav />
-      <HelpButton aboveBottomNav />
+      <HelpButton placement="aboveBottomNav" />
     </div>
   );
 }
@@ -43,12 +43,12 @@ export function BareLayout() {
   const outlet = useOutlet();
   return (
     <>
-      <main id="main" className="min-h-dvh">
+      <main id="main" className="min-h-dvh pt-14 sm:pt-0">
         <AnimatePresence mode="wait">
           <PageTransition key={location.pathname}>{outlet}</PageTransition>
         </AnimatePresence>
       </main>
-      <HelpButton />
+      <HelpButton placement="top" />
     </>
   );
 }

@@ -12,7 +12,7 @@ const base =
   'focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-accent';
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-accent text-on-accent shadow-glow hover:brightness-110 hover:-translate-y-px',
+  primary: 'holo-sweep bg-accent text-on-accent shadow-glow hover:brightness-110 hover:-translate-y-px',
   secondary: 'glass text-ink hover:bg-surface-strong/90 hover:-translate-y-px',
   ghost: 'text-ink hover:bg-surface/60',
   danger: 'bg-[#9E3A4E] text-white shadow-glass hover:brightness-110',

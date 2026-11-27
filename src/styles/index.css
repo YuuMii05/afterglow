@@ -14,6 +14,7 @@
 @property --bg-2 { syntax: '<color>'; inherits: true; initial-value: #fbe3d6; }
 @property --bg-3 { syntax: '<color>'; inherits: true; initial-value: #ede7f6; }
 @property --halo { syntax: '<color>'; inherits: true; initial-value: #f5bfd2; }
+@property --holo-angle { syntax: '<angle>'; inherits: false; initial-value: 120deg; }
 
 /* ---------- Theme tokens ---------- */
 /* Birth (default, light) */
@@ -32,6 +33,12 @@
   --c-line: 255 255 255;
   --c-glow: 232 115 90;       /* coral */
   --c-shadow: 150 80 70;
+  --c-error: 158 58 78;
+
+  --glass-hi: 0.55;
+  --rim-opacity: 0.95;
+  --sheen-opacity: 1;
+  --aurora-opacity: 0.9;
 
   color-scheme: light;
 }
@@ -64,6 +71,13 @@
   --c-line: 200 184 242;
   --c-glow: 229 154 133;
   --c-shadow: 10 5 15;
+  --c-error: 245 191 210;
+
+  /* dimmed glow at night */
+  --glass-hi: 0.08;
+  --rim-opacity: 0.55;
+  --sheen-opacity: 0.4;
+  --aurora-opacity: 0.22;
 
   color-scheme: dark;
 }
@@ -108,21 +122,157 @@
 }
 
 @layer components {
+  /* Glass with an iridescent rim and a holographic sheen.
+     The fill stays opaque enough that text keeps AA contrast over any background. */
   .glass {
-    background: rgb(var(--c-surface) / 0.72);
-    border: 1px solid rgb(var(--c-line) / 0.6);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    backdrop-filter: blur(18px) saturate(140%);
+    position: relative;
+    isolation: isolate;
+    background:
+      linear-gradient(135deg, rgb(255 255 255 / var(--glass-hi)) 0%, transparent 38%),
+      linear-gradient(160deg, rgb(var(--c-surface) / 0.8), rgb(var(--c-surface) / 0.64));
+    border: 1px solid transparent;
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
     @apply shadow-glass;
   }
+  /* Iridescent 1px rim (pearl → ice → pink → peach → lavender) */
+  .glass::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(from var(--holo-angle), #b3a0f0, #8fd6ee, #f4f0fa, #f2a3c2, #f6b89c, #b3a0f0);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: var(--rim-opacity);
+    pointer-events: none;
+  }
+  /* Holographic sheen that drifts across on hover */
+  .glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(115deg, transparent 30%, rgb(188 233 245 / 0.22) 44%, rgb(255 255 255 / 0.3) 50%, rgb(245 191 210 / 0.22) 56%, transparent 70%);
+    background-size: 250% 100%;
+    background-position: 100% 0;
+    opacity: var(--sheen-opacity);
+    transition: background-position 1.2s ease;
+    pointer-events: none;
+  }
+  .glass:hover::before { animation: holo-rim 6s linear infinite; }
+  .glass:hover::after { background-position: 0 0; }
+
   /* Solid-enough backing when blur is unsupported, so text keeps AA contrast */
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .glass { background: rgb(var(--c-surface) / 0.95); }
   }
+
+  /* Light sweep across primary buttons */
+  .holo-sweep {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .holo-sweep::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 25%, rgb(255 255 255 / 0.28) 42%, rgb(188 233 245 / 0.3) 50%, rgb(245 191 210 / 0.3) 58%, transparent 75%);
+    transform: translateX(-120%);
+    transition: transform 900ms ease;
+  }
+  .holo-sweep:hover::after,
+  .holo-sweep:focus-visible::after { transform: translateX(120%); }
+
+  /* Iridescent text — every stop stays dark (light in night mode) for AA contrast */
+  .holo-text {
+    background: linear-gradient(100deg, #3b2f3f 0%, #6e4f7d 40%, #9b4a5e 70%, #b94e37 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  :root[data-mode='night'] .holo-text {
+    background-image: linear-gradient(100deg, #f4f0fa 0%, #c8b8f2 40%, #f5bfd2 70%, #fbe3d6 100%);
+  }
+
   .page-container {
     @apply mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-10;
   }
 }
+
+/* ---------- Aurora: slow drifting light behind everything ---------- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -15%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(32% 28% at 18% 22%, rgb(188 233 245 / 0.55), transparent 70%),
+    radial-gradient(30% 26% at 82% 18%, rgb(200 184 242 / 0.6), transparent 70%),
+    radial-gradient(34% 30% at 72% 82%, rgb(245 191 210 / 0.55), transparent 70%),
+    radial-gradient(30% 30% at 12% 86%, rgb(251 227 214 / 0.7), transparent 70%);
+  filter: blur(40px);
+  opacity: var(--aurora-opacity);
+  animation: aurora 48s ease-in-out infinite alternate;
+}
+@keyframes aurora {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(3%, -2%, 0) rotate(6deg) scale(1.05); }
+  100% { transform: translate3d(-3%, 2%, 0) rotate(-4deg) scale(1); }
+}
+@keyframes holo-rim {
+  to { --holo-angle: 480deg; }
+}
+
+/* ---------- Holographic pedestal under the Welcome orb ---------- */
+.holo-pedestal {
+  position: relative;
+  width: 125%;
+  aspect-ratio: 3.4 / 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, rgb(255 255 255 / 0.85), rgb(244 240 250 / 0.5) 35%, transparent 72%),
+    repeating-radial-gradient(closest-side, transparent 0 10%, rgb(200 184 242 / 0.55) 10.5% 11.2%, transparent 11.7% 18%);
+  -webkit-mask: radial-gradient(closest-side, #000 72%, transparent 100%);
+  mask: radial-gradient(closest-side, #000 72%, transparent 100%);
+  box-shadow: 0 0 60px 10px rgb(200 184 242 / 0.35);
+}
+.holo-pedestal::before {
+  /* inner iridescent ring */
+  content: '';
+  position: absolute;
+  inset: 22% 26%;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: conic-gradient(from 90deg, #c8b8f2, #bce9f5, #f5bfd2, #e8735a, #c8b8f2) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.8;
+  animation: orb-spin 30s linear infinite;
+}
+.holo-beam {
+  /* soft column of light between pedestal and orb */
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  width: 46%;
+  height: 70%;
+  transform: translateX(-50%);
+  background: linear-gradient(to top, rgb(244 240 250 / 0.7), rgb(200 184 242 / 0.18) 55%, transparent);
+  filter: blur(14px);
+  border-radius: 40% 40% 0 0;
+  pointer-events: none;
+}
+:root[data-mode='night'] .holo-pedestal { opacity: 0.6; }
+:root[data-mode='night'] .holo-beam { opacity: 0.35; }
 
 /* Soft glow wash when the journey or night mode changes */
 .theme-glow {

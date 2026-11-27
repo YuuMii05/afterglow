@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { BareLayout, Layout } from './components/Layout';
+import { RouteGuard } from './components/RouteGuard';
 import { ToastProvider } from './components/Toast';
 import { AppProvider } from './context/AppContext';
 import { useTheme } from './hooks/useTheme';
@@ -25,29 +26,31 @@ function ThemedRoutes() {
   return (
     <>
       {glowKey > 0 && <div key={glowKey} className="theme-glow" aria-hidden />}
-      <Routes>
-        <Route element={<BareLayout />}>
-          <Route path={routes.welcome} element={<Welcome />} />
-          <Route path={routes.story} element={<ChooseStory />} />
-          <Route path={routes.privacy} element={<PrivacySetup />} />
-          <Route path={routes.lock} element={<Lock />} />
-        </Route>
-        {/* Safety has no shell and no floating help button: it shows help actions itself */}
-        <Route path={routes.safety} element={<Safety />} />
-        <Route element={<Layout />}>
-          <Route path={routes.home} element={<Home />} />
-          <Route path={routes.journey} element={<MyJourney />} />
-          <Route path={routes.checkin} element={<CheckIn />} />
-          <Route path={routes.result} element={<Result />} />
-          <Route path={routes.cards} element={<Cards />} />
-          <Route path={`${routes.cards}/:id`} element={<CardDetail />} />
-          <Route path={routes.sayit} element={<SayItForMe />} />
-          <Route path={routes.memory} element={<Memory />} />
-          <Route path={routes.help} element={<GetHelp />} />
-          <Route path={routes.settings} element={<Settings />} />
-        </Route>
-        <Route path="*" element={<Navigate to={routes.home} replace />} />
-      </Routes>
+      <RouteGuard>
+        <Routes>
+          <Route element={<BareLayout />}>
+            <Route path={routes.welcome} element={<Welcome />} />
+            <Route path={routes.story} element={<ChooseStory />} />
+            <Route path={routes.privacy} element={<PrivacySetup />} />
+            <Route path={routes.lock} element={<Lock />} />
+          </Route>
+          {/* Safety has no shell and no floating help button: it shows help actions itself */}
+          <Route path={routes.safety} element={<Safety />} />
+          <Route element={<Layout />}>
+            <Route path={routes.home} element={<Home />} />
+            <Route path={routes.journey} element={<MyJourney />} />
+            <Route path={routes.checkin} element={<CheckIn />} />
+            <Route path={routes.result} element={<Result />} />
+            <Route path={routes.cards} element={<Cards />} />
+            <Route path={`${routes.cards}/:id`} element={<CardDetail />} />
+            <Route path={routes.sayit} element={<SayItForMe />} />
+            <Route path={routes.memory} element={<Memory />} />
+            <Route path={routes.help} element={<GetHelp />} />
+            <Route path={routes.settings} element={<Settings />} />
+          </Route>
+          <Route path="*" element={<Navigate to={routes.home} replace />} />
+        </Routes>
+      </RouteGuard>
     </>
   );
 }

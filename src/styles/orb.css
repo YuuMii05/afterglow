@@ -75,9 +75,10 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: conic-gradient(from 200deg, transparent, rgb(188 233 245 / 0.35), transparent 30%, rgb(245 191 210 / 0.35), transparent 60%);
-  mix-blend-mode: soft-light;
-  animation: orb-spin 40s linear infinite;
+  /* Iridescent film: shifting pearl / ice / pink / lavender reflections */
+  background: conic-gradient(from 200deg, rgb(188 233 245 / 0.55), rgb(200 184 242 / 0.2) 18%, rgb(245 191 210 / 0.55) 36%, rgb(244 240 250 / 0.2) 52%, rgb(251 227 214 / 0.5) 68%, rgb(200 184 242 / 0.45) 84%, rgb(188 233 245 / 0.55));
+  mix-blend-mode: overlay;
+  animation: orb-spin 40s linear infinite, orb-hue 18s ease-in-out infinite alternate;
 }
 
 .orb__ring {
@@ -128,6 +129,10 @@
 }
 @keyframes orb-spin {
   to { transform: rotate(360deg); }
+}
+@keyframes orb-hue {
+  from { filter: hue-rotate(-20deg); }
+  to { filter: hue-rotate(25deg); }
 }
 @keyframes orb-ring {
   from { transform: translate(-50%, -50%) rotateX(74deg) rotateZ(0deg); }

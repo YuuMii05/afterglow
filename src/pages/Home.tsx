@@ -1,91 +1,221 @@
-import { Sparkles, Trash2 } from 'lucide-react';
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Button } from '../components/Button';
-import { ConfirmDialog } from '../components/ConfirmDialog';
+import { ArrowRight, Bell, BookHeart, ClipboardCheck, LifeBuoy, TrendingUp } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import { GlassCard } from '../components/GlassCard';
-import { Modal } from '../components/Modal';
-import { Orb, type OrbState } from '../components/Orb';
+import { Button } from '../components/Button';
+import { CardArt } from '../components/Illustrations';
+import { MoodSelector, type MoodLevel } from '../components/MoodSelector';
+import { MoodSparkline } from '../components/MoodSparkline';
+import { Orb } from '../components/Orb';
+import { ProgressBar } from '../components/ProgressBar';
 import { useToast } from '../components/Toast';
+import { useApp } from '../context/AppContext';
+import moodData from '../data/mood.json';
+import strings from '../data/strings.json';
+import { useJourney } from '../hooks/useJourney';
 import { routes } from '../navigation';
+import { cardOfTheDay } from '../services/content';
+import { formatDate, todayISO } from '../services/dates';
+import { fill } from '../services/format';
+import { getDraft, getLatestCheckin, getMood, getMoodList, saveMood } from '../services/records';
 
-const ORB_STATES: OrbState[] = ['calm', 'progress', 'low', 'elevated', 'high'];
+const s = strings.home;
 
-// Phase 1 scaffold: a living preview of the foundation components.
-// Replaced by the real Home dashboard in Phase 2.
+function greeting(hour = new Date().getHours()) {
+  if (hour < 12) return s.morning;
+  if (hour < 18) return s.afternoon;
+  return s.evening;
+}
+
 export default function Home() {
-  const toast = useToast();
-  const [modal, setModal] = useState(false);
-  const [confirm, setConfirm] = useState(false);
-  const [orbState, setOrbState] = useState<OrbState>('calm');
+  const journey = useJourney();
+  const { settings } = useApp();
+  const latest = getLatestCheckin();
+  const checkinDue = latest !== null && latest.nextDue <= todayISO();
 
   return (
     <div className="page-container space-y-6">
-      <header>
-        <p className="font-heading text-sm font-medium uppercase tracking-[0.18em] text-accent">Development scaffold · Phase 1</p>
-        <h1 className="mt-2 text-3xl font-semibold sm:text-4xl">Foundation preview</h1>
-        <p className="mt-2 max-w-2xl text-muted">
-          The real Home dashboard is built in Phase 2. Switch journey and night mode in{' '}
-          <Link to={routes.settings} className="font-semibold text-accent underline underline-offset-4">Settings</Link>.
-        </p>
+      <header className="flex items-center justify-between gap-6">
+        <div>
+          <h1 className="text-3xl font-semibold sm:text-4xl">
+            {greeting()} <span className="block text-2xl font-medium text-muted sm:inline sm:text-4xl">{s.ownSpace}</span>
+          </h1>
+          <p className="mt-3 max-w-xl text-lg text-muted">{s.sub}</p>
+        </div>
+        <Orb size={120} particles={4} className="hidden flex-none sm:block" />
       </header>
 
-      <div className="grid gap-6 md:grid-cols-[1fr_1.2fr]">
-        <GlassCard padding="lg" className="flex flex-col items-center gap-8">
-          <div className="py-10">
-            <Orb size={200} state={orbState} progress={0.7} />
-          </div>
-          <div className="flex flex-wrap justify-center gap-2">
-            {ORB_STATES.map((s) => (
-              <Button key={s} variant={s === orbState ? 'primary' : 'secondary'} onClick={() => setOrbState(s)}>
-                {s}
-              </Button>
-            ))}
-          </div>
+      {settings.checkinReminder && checkinDue && (
+        <GlassCard className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex items-center gap-3 font-semibold">
+            <Bell className="h-5 w-5 flex-none text-accent" aria-hidden />
+            {s.reminderDue}
+          </p>
+          <Button to={routes.checkin} variant="secondary">
+            {s.reminderStart}
+          </Button>
         </GlassCard>
+      )}
 
-        <GlassCard padding="lg" className="space-y-5">
-          <h2 className="text-xl font-semibold">Buttons, dialogs, toasts</h2>
-          <div className="flex flex-wrap gap-3">
-            <Button icon={<Sparkles className="h-5 w-5" aria-hidden />} onClick={() => toast('Saved gently.')}>
-              Show a toast
-            </Button>
-            <Button variant="secondary" onClick={() => setModal(true)}>
-              Open modal
-            </Button>
-            <Button variant="ghost" onClick={() => setConfirm(true)}>
-              Confirm dialog
-            </Button>
-            <Button variant="danger" icon={<Trash2 className="h-5 w-5" aria-hidden />} onClick={() => setConfirm(true)}>
-              Danger
-            </Button>
-            <Button loading>Loading</Button>
-            <Button disabled variant="secondary">
-              Disabled
-            </Button>
+      <div className="grid gap-6 lg:grid-cols-5">
+        <MoodCard journey={journey} className="lg:col-span-3" />
+        <CheckinCard className="lg:col-span-2" />
+        <CardOfTheDay journey={journey} className="lg:col-span-2" />
+        <JourneyPreview className="lg:col-span-3" />
+        <GlassCard className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between lg:col-span-5">
+          <div className="flex items-start gap-3">
+            <LifeBuoy className="mt-1 h-6 w-6 flex-none text-accent" aria-hidden />
+            <div>
+              <h2 className="text-xl font-semibold">{s.helpTitle}</h2>
+              <p className="mt-1 text-muted">{s.helpText}</p>
+            </div>
           </div>
-          <GlassCard as="article" interactive>
-            <h3 className="font-semibold">Interactive glass card</h3>
-            <p className="mt-1 text-muted">Hover to see the gentle lift.</p>
-          </GlassCard>
+          <Button to={routes.help} className="flex-none">
+            {s.helpButton}
+          </Button>
         </GlassCard>
       </div>
-
-      <Modal open={modal} onClose={() => setModal(false)} title="A gentle modal" footer={<Button onClick={() => setModal(false)}>Close</Button>}>
-        <p>Escape closes it, focus stays inside while it is open, and it returns to the button afterwards.</p>
-      </Modal>
-      <ConfirmDialog
-        open={confirm}
-        title="Are you sure?"
-        message="This is how destructive actions will always be confirmed."
-        destructive
-        confirmLabel="Yes, continue"
-        onConfirm={() => {
-          setConfirm(false);
-          toast('Confirmed.', 'info');
-        }}
-        onCancel={() => setConfirm(false)}
-      />
     </div>
+  );
+}
+
+function MoodCard({ journey, className }: { journey: 'birth' | 'loss'; className?: string }) {
+  const toast = useToast();
+  const existing = getMood();
+  const [level, setLevel] = useState<MoodLevel | null>(existing?.level ?? null);
+  const [tags, setTags] = useState<string[]>(existing?.tags ?? []);
+  const [saved, setSaved] = useState(existing !== null);
+  const tagOptions = [...moodData.tags.shared, ...moodData.tags[journey]];
+
+  const toggleTag = (t: string) => setTags((cur) => (cur.includes(t) ? cur.filter((x) => x !== t) : [...cur, t]));
+
+  const save = () => {
+    if (!level) return;
+    // Drop tags that belong to the other journey (e.g. after switching journeys)
+    const updated = saveMood(level, tags.filter((t) => tagOptions.includes(t)));
+    setSaved(true);
+    toast(updated ? s.moodUpdated : s.moodSaved);
+  };
+
+  return (
+    <GlassCard className={className}>
+      <h2 className="text-xl font-semibold">{s.moodTitle}</h2>
+      <div className="mt-5">
+        <MoodSelector value={level} onChange={setLevel} label={s.moodTitle} />
+      </div>
+      <fieldset className="mt-5">
+        <legend className="mb-2 text-sm font-semibold text-muted">{s.moodTags}</legend>
+        <div className="flex flex-wrap gap-2">
+          {tagOptions.map((t) => {
+            const on = tags.includes(t);
+            return (
+              <button
+                key={t}
+                type="button"
+                aria-pressed={on}
+                onClick={() => toggleTag(t)}
+                className={`min-h-[44px] rounded-full border px-4 text-sm font-semibold transition duration-200 ${
+                  on ? 'border-accent bg-accent text-on-accent' : 'border-line/70 bg-surface-strong/60 text-ink hover:bg-surface-strong'
+                }`}
+              >
+                {t}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+      <div className="mt-6 flex flex-wrap items-center gap-4">
+        <Button onClick={save} disabled={!level}>
+          {saved ? s.moodUpdate : s.moodSave}
+        </Button>
+        {saved && <span className="text-sm text-muted">{s.moodSavedNote}</span>}
+      </div>
+    </GlassCard>
+  );
+}
+
+function CheckinCard({ className }: { className?: string }) {
+  const latest = getLatestCheckin();
+  const draft = getDraft();
+  const answered = draft ? draft.answers.filter((a) => a !== null).length : 0;
+
+  return (
+    <GlassCard className={`flex flex-col ${className ?? ''}`}>
+      <div className="flex items-center gap-3">
+        <ClipboardCheck className="h-6 w-6 text-accent" aria-hidden />
+        <h2 className="text-xl font-semibold">{s.checkinTitle}</h2>
+      </div>
+      <p className="mt-2 text-muted">{s.checkinText}</p>
+      <dl className="mt-5 grid grid-cols-2 gap-3">
+        <div className="rounded-soft bg-surface-strong/60 p-3">
+          <dt className="text-sm text-muted">{s.checkinLast}</dt>
+          <dd className="font-heading font-medium">{latest ? formatDate(latest.date, { day: 'numeric', month: 'short' }) : s.checkinNever}</dd>
+        </div>
+        <div className="rounded-soft bg-surface-strong/60 p-3">
+          <dt className="text-sm text-muted">{s.checkinNext}</dt>
+          <dd className="font-heading font-medium">
+            {latest && latest.nextDue > todayISO() ? formatDate(latest.nextDue, { day: 'numeric', month: 'short' }) : s.checkinNow}
+          </dd>
+        </div>
+      </dl>
+      {draft && (
+        <div className="mt-4 space-y-2">
+          <ProgressBar value={answered / 10} label={fill(s.checkinDraft, { n: answered })} />
+          <p className="text-sm text-muted">{fill(s.checkinDraft, { n: answered })}</p>
+        </div>
+      )}
+      <div className="mt-auto pt-6">
+        <Button to={routes.checkin} fullWidth>
+          {draft ? s.checkinResume : s.checkinStart}
+        </Button>
+      </div>
+    </GlassCard>
+  );
+}
+
+function CardOfTheDay({ journey, className }: { journey: 'birth' | 'loss'; className?: string }) {
+  const card = cardOfTheDay(journey);
+  return (
+    <GlassCard className={`flex flex-col ${className ?? ''}`}>
+      <div className="flex items-center gap-3 text-accent">
+        <BookHeart className="h-6 w-6" aria-hidden />
+        <p className="font-heading text-sm font-medium uppercase tracking-[0.14em]">{s.cardTitle}</p>
+      </div>
+      <div className="mt-4 flex items-start gap-4">
+        <CardArt name={card.illustration} className="h-12 w-12 flex-none text-accent" />
+        <div>
+          <h2 className="text-xl font-semibold">{card.title}</h2>
+          <p className="mt-2 line-clamp-3 text-muted">{card.body}</p>
+        </div>
+      </div>
+      <div className="mt-auto pt-6">
+        <Button to={`${routes.cards}/${card.id}`} variant="secondary" icon={<ArrowRight className="h-5 w-5" aria-hidden />} className="flex-row-reverse">
+          {s.readMore}
+        </Button>
+      </div>
+    </GlassCard>
+  );
+}
+
+function JourneyPreview({ className }: { className?: string }) {
+  const moods = useMemo(() => getMoodList().slice(-14), []);
+  return (
+    <GlassCard className={`flex flex-col ${className ?? ''}`}>
+      <div className="flex items-center gap-3">
+        <TrendingUp className="h-6 w-6 text-accent" aria-hidden />
+        <h2 className="text-xl font-semibold">{s.journeyTitle}</h2>
+      </div>
+      <div className="mt-4 flex-1">
+        {moods.length === 0 ? (
+          <p className="grid h-36 place-items-center rounded-soft bg-surface-strong/50 px-6 text-center text-muted">{s.journeyEmpty}</p>
+        ) : (
+          <MoodSparkline moods={moods} />
+        )}
+      </div>
+      <div className="pt-6">
+        <Button to={routes.journey} variant="secondary">
+          {s.journeyButton}
+        </Button>
+      </div>
+    </GlassCard>
   );
 }

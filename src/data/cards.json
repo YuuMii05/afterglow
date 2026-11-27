@@ -1,0 +1,140 @@
+{
+  "note": "Plain-language summaries based on NHS and WHO information. Must be reviewed by a midwife or psychologist before any real launch.",
+  "cards": [
+    {
+      "id": "baby-blues-vs-pnd",
+      "title": "Baby blues vs postpartum depression",
+      "body": "Feeling tearful, low or anxious in the first couple of weeks after birth is very common and is often called the baby blues. If these feelings last longer than two weeks, or start later on, it could be postnatal depression. It is an illness, not a weakness, and it can be treated.",
+      "journey": "birth",
+      "category": "emotional",
+      "source": { "name": "NHS: Postnatal depression", "url": "https://www.nhs.uk/mental-health/conditions/post-natal-depression/overview/" },
+      "illustration": "sun"
+    },
+    {
+      "id": "tiredness",
+      "title": "When tiredness becomes something more",
+      "body": "Everyone caring for a new baby is tired. But if you feel low most of the time, can't sleep even when you have the chance, or have lost interest in things you used to enjoy, it's worth telling your midwife or doctor.",
+      "journey": "birth",
+      "category": "professional",
+      "source": { "name": "NHS: Postnatal depression", "url": "https://www.nhs.uk/mental-health/conditions/post-natal-depression/overview/" },
+      "illustration": "moon"
+    },
+    {
+      "id": "scary-thoughts",
+      "title": "Scary thoughts: understanding intrusive thoughts",
+      "body": "Some parents have unwanted, frightening thoughts, for example about harm coming to their baby. These thoughts are common, and having them does not mean you will act on them. Talking about them with a midwife or doctor is safe, and it is how you get support.",
+      "journey": "birth",
+      "category": "emotional",
+      "source": { "name": "NHS: Postnatal depression", "url": "https://www.nhs.uk/mental-health/conditions/post-natal-depression/overview/" },
+      "illustration": "light"
+    },
+    {
+      "id": "love-and-struggle",
+      "title": "You can love your baby and still struggle",
+      "body": "Struggling after birth does not mean you don't love your baby or that you're a bad mother. Postnatal depression can happen to anyone, and it is not your fault. Getting support helps both you and your baby.",
+      "journey": "birth",
+      "category": "emotional",
+      "source": { "name": "NHS: Postnatal depression", "url": "https://www.nhs.uk/mental-health/conditions/post-natal-depression/overview/" },
+      "illustration": "heart"
+    },
+    {
+      "id": "partner-help",
+      "title": "How your partner can help this week",
+      "body": "A partner or someone close can help by listening without judging, sharing night feeds and household tasks, and encouraging you to talk to a professional. Asking for something specific, like two hours to rest, makes it easier for them to say yes.",
+      "journey": "birth",
+      "category": "emotional",
+      "source": { "name": "NHS: Postnatal depression", "url": "https://www.nhs.uk/mental-health/conditions/post-natal-depression/overview/" },
+      "illustration": "hands"
+    },
+    {
+      "id": "not-your-fault",
+      "title": "It was not your fault",
+      "body": "Most miscarriages are not caused by anything the mother did. It's natural to search for a reason, and many women blame themselves, but the loss was not your fault.",
+      "journey": "loss",
+      "category": "emotional",
+      "source": { "name": "NHS: Miscarriage", "url": "https://www.nhs.uk/conditions/miscarriage/" },
+      "illustration": "leaf"
+    },
+    {
+      "id": "grief-timeline",
+      "title": "Grief has no timeline",
+      "body": "Grief after a pregnancy loss can come in waves and doesn't follow a schedule. Some days may feel lighter and others much harder, and that is normal. If the sadness feels overwhelming or isn't easing, talking to a doctor or counsellor can help.",
+      "journey": "loss",
+      "category": "emotional",
+      "source": { "name": "NHS: Miscarriage", "url": "https://www.nhs.uk/conditions/miscarriage/" },
+      "illustration": "star"
+    },
+    {
+      "id": "early-loss",
+      "title": "Early loss is still a loss",
+      "body": "A loss early in pregnancy is still a real loss, and it's okay to grieve it fully. Your feelings matter, however many weeks it was.",
+      "journey": "loss",
+      "category": "emotional",
+      "source": { "name": "NHS: Miscarriage", "url": "https://www.nhs.uk/conditions/miscarriage/" },
+      "illustration": "light"
+    },
+    {
+      "id": "announcements",
+      "title": "When friends announce pregnancies",
+      "body": "Hearing pregnancy news from others can bring up painful feelings, even when you're happy for them. It's okay to take some space, mute updates for a while, or tell close friends you need time.",
+      "journey": "loss",
+      "category": "emotional",
+      "source": { "name": "NHS: Miscarriage", "url": "https://www.nhs.uk/conditions/miscarriage/" },
+      "illustration": "leaf"
+    },
+    {
+      "id": "due-date",
+      "title": "Getting through the due date",
+      "body": "The date your baby was due can be especially hard. It may help to plan the day in advance: spend it with someone you trust, mark it in a way that feels right, or keep it quiet. There is no right way to get through it.",
+      "journey": "loss",
+      "category": "emotional",
+      "source": { "name": "NHS: Miscarriage", "url": "https://www.nhs.uk/conditions/miscarriage/" },
+      "illustration": "star"
+    },
+    {
+      "id": "score-meaning",
+      "title": "What your check-in score means",
+      "body": "The weekly check-in uses the Edinburgh Postnatal Depression Scale, a screening questionnaire. A higher score suggests it would help to talk to a professional, but it is not a diagnosis. Only a doctor, midwife or psychologist can assess how you're doing.",
+      "journey": "shared",
+      "category": "professional",
+      "source": { "name": "Cox, Holden & Sagovsky (1987), British Journal of Psychiatry", "url": "https://doi.org/10.1192/bjp.150.6.782" },
+      "illustration": "orb"
+    },
+    {
+      "id": "who-can-help",
+      "title": "Who can help: midwife, doctor, psychologist",
+      "body": "Your midwife or doctor is a good first person to talk to about how you're feeling. They can listen, check how you're doing and, if needed, refer you to a psychologist or another specialist. You don't need to be sure something is wrong before you ask.",
+      "journey": "shared",
+      "category": "professional",
+      "source": { "name": "NHS: Postnatal depression", "url": "https://www.nhs.uk/mental-health/conditions/post-natal-depression/overview/" },
+      "illustration": "hands"
+    },
+    {
+      "id": "sleep-mood",
+      "title": "Sleep and mood",
+      "body": "Lack of sleep can make everything feel harder, and low mood can make it harder to sleep. Resting when you can and accepting help may make a difference. If you can't sleep even when you have the chance, mention it to a professional.",
+      "journey": "shared",
+      "category": "emotional",
+      "source": { "name": "NHS: Postnatal depression", "url": "https://www.nhs.uk/mental-health/conditions/post-natal-depression/overview/" },
+      "illustration": "moon"
+    },
+    {
+      "id": "start-conversation",
+      "title": "How to start the conversation",
+      "body": "You don't need the perfect words. Something simple like \"I'm not feeling like myself and I'd like to talk\" is enough to begin. Say it for me can help you find words that feel right.",
+      "journey": "shared",
+      "category": "emotional",
+      "source": { "name": "NHS: Postnatal depression", "url": "https://www.nhs.uk/mental-health/conditions/post-natal-depression/overview/" },
+      "illustration": "heart"
+    },
+    {
+      "id": "emergency",
+      "title": "When it's an emergency",
+      "body": "If you have thoughts of harming yourself, or feel you can't keep yourself safe, this is an emergency. Call your local emergency number or go to the nearest emergency department now. You deserve help straight away.",
+      "journey": "shared",
+      "category": "professional",
+      "source": { "name": "NHS: Postnatal depression", "url": "https://www.nhs.uk/mental-health/conditions/post-natal-depression/overview/" },
+      "illustration": "light"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "source": "Cox, J.L., Holden, J.M., & Sagovsky, R. (1987). Detection of postnatal depression: Development of the 10-item Edinburgh Postnatal Depression Scale. British Journal of Psychiatry, 150, 782-786.",
+  "intro": "In the past 7 days:",
+  "items": [
+    { "id": 1, "text": "PLACEHOLDER", "options": ["PLACEHOLDER", "PLACEHOLDER", "PLACEHOLDER", "PLACEHOLDER"], "reverse": false },
+    { "id": 2, "text": "PLACEHOLDER", "options": ["PLACEHOLDER", "PLACEHOLDER", "PLACEHOLDER", "PLACEHOLDER"], "reverse": false },
+    { "id": 3, "text": "PLACEHOLDER", "options": ["PLACEHOLDER", "PLACEHOLDER", "PLACEHOLDER", "PLACEHOLDER"], "reverse": true },
+    { "id": 4, "text": "PLACEHOLDER", "options": ["PLACEHOLDER", "PLACEHOLDER", "PLACEHOLDER", "PLACEHOLDER"], "reverse": false },
+    { "id": 5, "text": "PLACEHOLDER", "options": ["PLACEHOLDER", "PLACEHOLDER", "PLACEHOLDER", "PLACEHOLDER"], "reverse": true },
+    { "id": 6, "text": "PLACEHOLDER", "options": ["PLACEHOLDER", "PLACEHOLDER", "PLACEHOLDER", "PLACEHOLDER"], "reverse": true },
+    { "id": 7, "text": "PLACEHOLDER", "options": ["PLACEHOLDER", "PLACEHOLDER", "PLACEHOLDER", "PLACEHOLDER"], "reverse": true },
+    { "id": 8, "text": "PLACEHOLDER", "options": ["PLACEHOLDER", "PLACEHOLDER", "PLACEHOLDER", "PLACEHOLDER"], "reverse": true },
+    { "id": 9, "text": "PLACEHOLDER", "options": ["PLACEHOLDER", "PLACEHOLDER", "PLACEHOLDER", "PLACEHOLDER"], "reverse": true },
+    { "id": 10, "text": "PLACEHOLDER", "options": ["PLACEHOLDER", "PLACEHOLDER", "PLACEHOLDER", "PLACEHOLDER"], "reverse": true }
+  ]
+}

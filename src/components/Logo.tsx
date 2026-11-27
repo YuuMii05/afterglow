@@ -33,7 +33,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
         <circle cx="20" cy="20" r="12" fill={`url(#${gradientId})`} />
         <ellipse cx="20" cy="20" rx="18" ry="5.5" fill="none" stroke="#E8735A" strokeWidth="1.4" opacity=".75" transform="rotate(-18 20 20)" />
       </svg>
-      {!compact && strings.app.name}
+      {!compact && <span className="holo-text">{strings.app.name}</span>}
     </span>
   );
 }

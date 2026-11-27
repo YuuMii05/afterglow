@@ -1,0 +1,11 @@
+{
+  "country": "XX",
+  "contacts": [
+    { "name": "", "type": "emergency", "description": "", "phone": "", "website": "", "verified": false },
+    { "name": "", "type": "crisis", "description": "", "phone": "", "website": "", "verified": false },
+    { "name": "", "type": "midwife", "description": "", "phone": "", "website": "", "verified": false },
+    { "name": "", "type": "doctor", "description": "", "phone": "", "website": "", "verified": false },
+    { "name": "", "type": "psychologist", "description": "", "phone": "", "website": "", "verified": false },
+    { "name": "", "type": "loss-support", "description": "", "phone": "", "website": "", "verified": false }
+  ]
+}

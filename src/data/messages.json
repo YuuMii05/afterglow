@@ -1,0 +1,28 @@
+{
+  "recipients": [
+    { "id": "partner", "label": "Partner", "greeting": "Hi love," },
+    { "id": "family", "label": "Family member", "greeting": "Hi, it's me." },
+    { "id": "friend", "label": "Friend", "greeting": "Hey," },
+    { "id": "trusted", "label": "Someone I trust", "greeting": "Hi," }
+  ],
+  "safety": {
+    "id": "safety",
+    "text": "I'm not feeling safe with my thoughts right now. Can you be with me or call me?"
+  },
+  "birth": [
+    { "id": "b-rest", "text": "I'm not okay. Can you take the baby for two hours so I can rest?" },
+    { "id": "b-listen", "text": "I've been feeling overwhelmed lately. I don't need you to fix everything. I just need you to listen." },
+    { "id": "b-not-myself", "text": "I haven't been feeling like myself since the baby arrived. Can we talk tonight, just the two of us?" },
+    { "id": "b-appointment", "text": "I think I need to talk to my doctor or midwife about how I've been feeling. Would you come with me?" },
+    { "id": "b-night", "text": "The nights are really hard for me right now. Could you take one night feed so I can sleep?" },
+    { "id": "b-check-on-me", "text": "I love our baby, and I'm still struggling. Could you check in on me this week?" }
+  ],
+  "loss": [
+    { "id": "l-listen", "text": "Please don't tell me I'll have another one. I just need you to listen." },
+    { "id": "l-difficult-day", "text": "I'm having a difficult day. Could you spend some time with me?" },
+    { "id": "l-still-hurts", "text": "I'm still grieving, even if it doesn't show. It would mean a lot if you asked me how I'm doing." },
+    { "id": "l-date", "text": "A date that matters to me is coming up and I'm dreading it. Could we plan to be together that day?" },
+    { "id": "l-announcements", "text": "Pregnancy news is hard for me right now. I'm happy for others, and I also need some space." },
+    { "id": "l-talk", "text": "I think I'd like to talk to someone about the loss. Would you help me find support?" }
+  ]
+}

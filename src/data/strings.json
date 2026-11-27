@@ -20,6 +20,241 @@
     "settings": "Settings",
     "mainLabel": "Main navigation"
   },
+  "welcome": {
+    "heading": "Some journeys change us. You don't have to go through yours alone.",
+    "text": "Afterglow is a gentle, private space to understand how you're feeling, find your words, and connect with the support you deserve.",
+    "begin": "Begin your journey",
+    "how": "How Afterglow works",
+    "explore": "Explore the experience",
+    "exploreSoon": "Demo with fictional profiles arrives in Phase 5",
+    "disclaimer": "Afterglow is not a doctor. It cannot diagnose or treat mental-health conditions.",
+    "slidesTitle": "How Afterglow works",
+    "slides": [
+      {
+        "title": "Recognise your feelings",
+        "text": "A one-tap daily mood and a short weekly check-in help you notice how you've really been, and put a name to it."
+      },
+      {
+        "title": "Your privacy and choices come first",
+        "text": "No account and no real name. Everything stays on this device, nothing is sent anywhere, and you can delete it all at any time."
+      },
+      {
+        "title": "Connect with real people and professionals",
+        "text": "Find the words to tell someone close to you, and see who you can reach out to, from your midwife or doctor to emergency help."
+      }
+    ],
+    "next": "Next",
+    "previous": "Previous",
+    "done": "Got it",
+    "slideOf": "Step {n} of {total}"
+  },
+  "story": {
+    "heading": "Which journey brings you here?",
+    "text": "There's no right or wrong way to feel. Choose the experience that feels closest to yours.",
+    "birthTitle": "I recently gave birth",
+    "birthText": "A space to understand your emotions and find support after childbirth.",
+    "lossTitle": "I experienced pregnancy loss",
+    "lossText": "A space where your feelings matter, your loss is recognized, and you can take things at your own pace.",
+    "dateBirth": "When was your baby born?",
+    "dateLoss": "When did your loss happen?",
+    "dateHelp": "This helps Afterglow show how many weeks it has been. You can change it later in Settings.",
+    "dateFuture": "Please choose a date that isn't in the future.",
+    "continue": "Continue",
+    "back": "Back"
+  },
+  "privacy": {
+    "heading": "Your space. Your choice.",
+    "points": [
+      "No account and no real name needed.",
+      "Your data stays on this device.",
+      "Nothing is sent anywhere.",
+      "You can delete everything at any time."
+    ],
+    "pinTitle": "PIN lock",
+    "pinText": "Ask for a 4–6 digit PIN whenever Afterglow is opened.",
+    "pinEnable": "Enable PIN",
+    "pinSkip": "Skip for now",
+    "pinLabel": "Choose a PIN (4–6 digits)",
+    "pinConfirmLabel": "Enter it again",
+    "pinInvalid": "Your PIN needs 4 to 6 digits.",
+    "pinMismatch": "The two PINs don't match yet.",
+    "pinHonest": "The PIN stops someone casually opening Afterglow on this device. Your data is not encrypted in this prototype.",
+    "discreetTitle": "Discreet mode",
+    "discreetText": "Shows \"Notes\" instead of Afterglow in the tab title and logo, and hides journey wording.",
+    "language": "Language: English",
+    "languageSoon": "More languages coming soon.",
+    "continue": "Continue",
+    "back": "Back",
+    "saved": "Your space is ready."
+  },
+  "lock": {
+    "heading": "Welcome back",
+    "text": "Enter your PIN to open your space.",
+    "label": "PIN",
+    "unlock": "Unlock",
+    "wrong": "That PIN didn't match. Take your time and try again.",
+    "forgot": "Forgot your PIN?",
+    "forgotTitle": "Start again?",
+    "forgotText": "Your PIN can't be recovered, because it is never stored. You can delete everything on this device and start again. This cannot be undone.",
+    "forgotConfirm": "Delete everything and start again"
+  },
+  "home": {
+    "morning": "Good morning.",
+    "afternoon": "Good afternoon.",
+    "evening": "Good evening.",
+    "ownSpace": "You're in your own space.",
+    "sub": "Take a moment for yourself. There's no pressure to do everything today.",
+    "reminderDue": "Your weekly check-in is ready whenever you are.",
+    "reminderStart": "Start when you're ready",
+    "moodTitle": "How are you feeling today?",
+    "moodTags": "Anything else? (optional)",
+    "moodSave": "Save today's mood",
+    "moodUpdate": "Update today's mood",
+    "moodSaved": "Today's mood is saved.",
+    "moodUpdated": "Today's mood is updated.",
+    "moodSavedNote": "Saved for today. You can change it anytime.",
+    "checkinTitle": "Your weekly check-in",
+    "checkinText": "A few minutes to reflect on how you've been feeling over the past seven days.",
+    "checkinLast": "Last completed",
+    "checkinNext": "Next suggested",
+    "checkinNever": "Not yet",
+    "checkinNow": "Whenever you're ready",
+    "checkinDraft": "{n} of 10 answered",
+    "checkinStart": "Start check-in",
+    "checkinResume": "Resume check-in",
+    "cardTitle": "Card of the day",
+    "readMore": "Read more",
+    "helpTitle": "You don't have to handle everything alone.",
+    "helpText": "See who you can reach out to, from your midwife or doctor to emergency help.",
+    "helpButton": "Find support",
+    "journeyTitle": "My journey",
+    "journeyEmpty": "Your moods will appear here once you start saving them.",
+    "journeyButton": "View my journey"
+  },
+  "checkin": {
+    "introTitle": "Let's take a moment for you.",
+    "introText": "This is a gentle check-in about how you've been feeling during the past seven days. There are no wrong answers.",
+    "introLossNote": "Here, it's a way to reflect on how you've been coping.",
+    "start": "Start",
+    "resume": "Resume where I left off",
+    "restart": "Start over",
+    "lossGateTitle": "Before you begin",
+    "lossGateText": "This check-in was designed for the period after childbirth. Its use after pregnancy loss should be discussed with a professional. It's completely optional.",
+    "lossGateContinue": "Continue anyway",
+    "lossGateNotNow": "Not now",
+    "questionOf": "Question {n} of {total}",
+    "previous": "Previous",
+    "continue": "Continue",
+    "seeResult": "See my result",
+    "saveExit": "Save and exit",
+    "draftSaved": "Saved. You can pick up where you left off from Home.",
+    "placeholderQuestion": "[EPDS question {n}: official wording required]",
+    "placeholderOption": "[Option {letter}: official wording required]",
+    "placeholderBanner": "Prototype: the official EPDS wording has not been added to epds.json yet, so questions and answers are shown as marked placeholders. Scoring works the same way.",
+    "sourceLabel": "Source"
+  },
+  "results": {
+    "footer": "This check-in is a screening tool, not a diagnosis. Only a professional can assess your situation.",
+    "scoreLabel": "Your check-in score",
+    "scoreOf": "{total} of 30",
+    "nextCheckin": "Suggested next check-in: {date}",
+    "cardHeading": "Something that might help",
+    "missingTitle": "No check-in yet",
+    "missingText": "Once you complete a weekly check-in, your result will appear here.",
+    "missingButton": "Go to the check-in",
+    "low": {
+      "heading": "Thank you for checking in.",
+      "text": "It sounds like you're coping. Keep being gentle with yourself.",
+      "detail": "Your next check-in is suggested in 7 days."
+    },
+    "elevated": {
+      "heading": "Some of what you're feeling deserves attention.",
+      "text": "Many women feel this way, and talking helps.",
+      "detail": "It would help to speak with your midwife or doctor about how you've been feeling. A shorter follow-up check-in is suggested in 3 days."
+    },
+    "high": {
+      "heading": "What you're feeling has a name, and it can be treated.",
+      "text": "You deserve support.",
+      "detail": "A professional, such as your midwife, doctor or a psychologist, can assess your situation properly and help you find the right support. Reaching out is a strong step."
+    },
+    "buttons": {
+      "exploreCards": "Explore supportive cards",
+      "home": "Return home",
+      "journey": "View my journey",
+      "talk": "Find someone to talk to",
+      "support": "Find support",
+      "words": "Find the words",
+      "professional": "Find professional support",
+      "tell": "Tell someone how I feel",
+      "summary": "View my summary"
+    }
+  },
+  "safety": {
+    "heading": "You deserve support right now.",
+    "text": "Thank you for telling us. You don't have to face difficult thoughts alone. Reaching someone you trust or a healthcare professional can help.",
+    "callEmergency": "Call emergency support",
+    "callCrisis": "Call a crisis helpline",
+    "noCrisis": "Contact your local emergency services or your doctor.",
+    "noVerified": "We haven't set up verified contacts for your country yet. If you're in danger, call your local emergency number now.",
+    "trusted": "Contact someone I trust",
+    "waysToggle": "View ways to stay safe",
+    "waysHide": "Hide ways to stay safe",
+    "ways": [
+      "Stay with someone, or ask someone to come and be with you.",
+      "If you can, remove or move away from things you could use to hurt yourself.",
+      "If you are in danger, call emergency services now.",
+      "It's okay to ask for help now."
+    ],
+    "continue": "Continue to my result",
+    "home": "Return home"
+  },
+  "help": {
+    "heading": "You deserve support beyond this screen.",
+    "intro": "Here are the people who can help. Afterglow doesn't contact anyone for you.",
+    "urgentTitle": "If you're in danger right now",
+    "urgentText": "Call your local emergency number, or go to the nearest emergency department.",
+    "call": "Call",
+    "website": "Visit website",
+    "opensNewTab": "(opens in a new tab)",
+    "wordsTitle": "Not sure what to say?",
+    "wordsText": "Say it for me can help you find words for someone close to you.",
+    "wordsButton": "Find the words",
+    "noVerifiedEmergency": "We haven't set up verified contacts for your country yet. If you're in danger, call your local emergency number now.",
+    "sections": {
+      "midwife": { "title": "Midwife", "guidance": "Contact the midwife who followed your pregnancy, or your local health centre or maternity unit." },
+      "doctor": { "title": "Doctor", "guidance": "Contact your family doctor or the doctor who followed your pregnancy. You can tell them how you've been feeling, just as you would for a physical symptom." },
+      "psychologist": { "title": "Psychologist", "guidance": "Your midwife or doctor can refer you to a psychologist or other mental-health professional, or help you find one near you." },
+      "loss-support": { "title": "Pregnancy-loss support", "guidance": "Ask the hospital or doctor who cared for you about pregnancy-loss support or bereavement services in your area." },
+      "emergency": { "title": "Emergency services", "guidance": "If you or someone else is in danger, call your local emergency number now." },
+      "crisis": { "title": "Crisis helplines", "guidance": "Contact your local emergency services or your doctor." }
+    }
+  },
+  "sayit": {
+    "heading": "Sometimes finding the words is the hardest part.",
+    "text": "Choose a message that feels right. Change it until it sounds like you.",
+    "recipient": "Who is it for?",
+    "choose": "Choose a message",
+    "yourMessage": "Your message",
+    "copy": "Copy",
+    "copied": "Message copied.",
+    "copyFailed": "Couldn't copy. You can select the text and copy it yourself.",
+    "share": "Share",
+    "whatsapp": "WhatsApp",
+    "sms": "Text message",
+    "never": "Afterglow never sends anything for you. You choose if, when and how to send it.",
+    "empty": "Write or choose a message first."
+  },
+  "card": {
+    "source": "Source",
+    "back": "Back",
+    "notFound": "We couldn't find that card.",
+    "library": "Library",
+    "journeyBirth": "Birth journey",
+    "journeyLoss": "Loss journey",
+    "journeyShared": "For everyone",
+    "emotional": "Emotional support",
+    "professional": "Professional support"
+  },
   "settings": {
     "title": "Settings",
     "appearance": "Appearance",
@@ -39,6 +274,7 @@
     "confirm": "Confirm",
     "back": "Back",
     "skipToContent": "Skip to content",
-    "notifications": "Notifications"
+    "notifications": "Notifications",
+    "comingSoon": "Coming in a later phase"
   }
 }

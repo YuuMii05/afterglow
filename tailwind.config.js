@@ -29,6 +29,7 @@ export default {
         'surface-strong': v('--c-surface-strong'),
         line: v('--c-line'),
         glow: v('--c-glow'),
+        error: v('--c-error'),
       },
       fontFamily: {
         heading: ['Poppins', 'system-ui', 'sans-serif'],
@@ -46,7 +47,8 @@ export default {
         card: '1.75rem',
       },
       boxShadow: {
-        glass: '0 10px 40px -12px rgb(var(--c-shadow) / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.35)',
+        glass:
+          '0 10px 40px -12px rgb(var(--c-shadow) / 0.28), 0 0 30px -10px rgb(200 184 242 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.45)',
         lift: '0 18px 50px -16px rgb(var(--c-shadow) / 0.38), inset 0 1px 0 rgb(255 255 255 / 0.4)',
         glow: '0 0 0 1px rgb(var(--c-glow) / 0.35), 0 8px 30px -6px rgb(var(--c-glow) / 0.55)',
       },

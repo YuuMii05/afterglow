@@ -22,12 +22,18 @@ npm run test    # scoring unit tests (from Phase 2)
 Built in phases (see `CLAUDE.md` §21).
 
 - [x] **Phase 1, Foundation:** Vite + React + TS + Tailwind, design tokens, self-hosted fonts, theme switching (birth / loss / night, with a soft glow transition), UI kit (Button, GlassCard, Modal, ConfirmDialog, Toast, SegmentedControl, Toggle), app shell (sidebar, bottom nav, floating Get help), AppContext, `storage.ts`, CSS orb.
-- [ ] Phase 2, Core demo flow
+- [x] **Phase 2, Core demo flow:** Welcome (+ "How it works"), Choose your story + date, Privacy setup (PBKDF2-hashed PIN, discreet mode), Lock screen, Home (mood tracking, check-in card, card of the day, journey preview, in-app reminder), EPDS check-in (draft/resume, loss-journey notice), `scoring.ts` + 21 Vitest tests, Safety screen (shown first when item 10 ≥ 1), 3 result screens, Get help (verified contacts only), Say it for me (copy / share / WhatsApp / SMS). Glassmorphism with iridescent rims, holographic sheen and aurora background.
 - [ ] Phase 3, Support features
 - [ ] Phase 4, Signature 3D orb
 - [ ] Phase 5, Demo mode & polish
 
 The full README (architecture, sources, features, limitations) is written in Phase 5.
+
+## Content the team must provide
+
+- **`src/data/epds.json`**: the official EPDS question and answer wording. Until then, questions render as clearly marked placeholders; scoring already works from the `reverse` flags.
+- **`src/data/help.json`**: verified emergency, crisis and professional contacts. Only entries with `"verified": true` are ever shown.
+- **`src/data/cards.json`**: plain-language summaries of NHS/WHO pages. **They need review by a midwife or psychologist before any real launch.**
 
 ## Privacy
 
