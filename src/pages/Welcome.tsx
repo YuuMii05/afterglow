@@ -39,36 +39,35 @@ export default function Welcome() {
   );
 
   return (
-    <div className="relative overflow-x-hidden xl:pl-60">
+    <div className="relative overflow-x-hidden">
       <SectionIndex sections={SECTIONS} />
-      {/* ---------- Hero ---------- */}
+      {/* ---------- Hero: the globe at the centre, words beneath ---------- */}
       <section id="top" className="relative flex min-h-[calc(100svh-3.5rem)] flex-col sm:min-h-svh">
         <header className="page-container pt-4 sm:pt-6">
           {/* Right margin leaves room for the floating Get help button */}
-          <nav className="glass flex items-center justify-between gap-4 rounded-card px-5 py-3 sm:mr-40">
+          <nav className="glass flex items-center justify-between gap-4 rounded-card px-5 py-3 sm:mr-40 lg:mx-auto lg:max-w-3xl">
             <Logo />
             <span className="hidden font-heading text-sm text-muted md:block">{strings.app.tagline}</span>
           </nav>
         </header>
 
-        <div className="page-container flex flex-1 flex-col items-center justify-center gap-10 py-10 lg:max-w-6xl lg:flex-row lg:gap-8">
+        <div className="page-container flex flex-1 flex-col items-center justify-center py-8 text-center">
           {/* Orb floating over a holographic pedestal, after the reference visual */}
-          <div className="relative flex flex-col items-center lg:order-2 lg:flex-1">
+          <div className="relative flex flex-col items-center">
             <div className="holo-beam" aria-hidden />
-            {/* The big globe: sized per breakpoint so it dominates the first screen */}
             <div className="relative z-10">
-              <Orb size={280} particles={8} className="sm:hidden" />
-              <Orb size={400} particles={10} className="hidden sm:block lg:hidden" />
-              <Orb size={480} particles={12} className="hidden lg:block" />
+              <Orb size={260} particles={8} className="sm:hidden" />
+              <Orb size={380} particles={10} className="hidden sm:block lg:hidden" />
+              <Orb size={440} particles={12} className="hidden lg:block" />
             </div>
             <div className="holo-pedestal -mt-8 sm:-mt-12 lg:-mt-14" aria-hidden />
           </div>
 
-          <div className="max-w-xl text-center lg:order-1 lg:max-w-md lg:text-left xl:max-w-lg">
+          <div className="relative z-10 mt-6 max-w-2xl sm:mt-8">
             <h1 className="holo-text text-3xl font-semibold leading-tight sm:text-5xl">{s.heading}</h1>
-            <p className="mt-5 text-lg text-muted">{s.text}</p>
-            <div className="mt-8 flex justify-center lg:justify-start">{ctas}</div>
-            <div className="mt-3 flex flex-col items-center gap-1 lg:items-start">
+            <p className="mx-auto mt-5 max-w-xl text-lg text-muted">{s.text}</p>
+            <div className="mt-8 flex justify-center">{ctas}</div>
+            <div className="mt-3 flex flex-col items-center gap-1">
               {/* Demo mode is built in Phase 5; shown disabled so it never looks like a working button */}
               <Button variant="ghost" disabled icon={<Sparkles className="h-5 w-5" aria-hidden />} aria-describedby="explore-soon">
                 {s.explore}
@@ -87,100 +86,102 @@ export default function Welcome() {
         </a>
       </section>
 
-      {/* ---------- Why ---------- */}
-      <Section id="why" eyebrow={l.whyEyebrow} heading={l.whyHeading} text={l.whyText}>
-        <div className="grid gap-5 md:grid-cols-2">
-          <StoryPanel label={l.birthLabel} said={l.birthSaid} feels={l.birthFeels} art={<SunriseArt className="h-20 w-auto" />} tint="from-tint-blush to-pearl/90" />
-          <StoryPanel label={l.lossLabel} said={l.lossSaid} feels={l.lossFeels} art={<BotanicalArt className="h-20 w-auto" />} tint="from-tint-lavender to-pearl/90" />
-        </div>
-      </Section>
-
-      {/* ---------- Notice. Name. Connect. ---------- */}
-      <Section id="how" eyebrow={l.howEyebrow} heading={l.howHeading} text={l.howText}>
-        <ol className="grid gap-5 md:grid-cols-3">
-          {l.pillars.map((p, i) => {
-            const Icon = PILLAR_ICONS[i];
-            return (
-              <Reveal key={p.title} as="li" delay={i * 0.08}>
-                <GlassCard className="h-full">
-                  <span className="grid h-12 w-12 place-items-center rounded-full bg-accent/15 text-accent">
-                    <Icon className="h-6 w-6" aria-hidden />
-                  </span>
-                  <h3 className="mt-4 text-xl font-semibold">
-                    <span className="mr-2 text-accent">{i + 1}.</span>
-                    {p.title}
-                  </h3>
-                  <p className="mt-2 text-muted">{p.text}</p>
-                </GlassCard>
-              </Reveal>
-            );
-          })}
-        </ol>
-      </Section>
-
-      {/* ---------- Two journeys ---------- */}
-      <Section id="journeys" eyebrow={l.journeysEyebrow} heading={l.journeysHeading}>
-        <div className="grid gap-5 md:grid-cols-2">
-          <JourneyPanel title={l.birthJourneyTitle} points={l.birthJourneyPoints} art={<SunriseArt className="h-16 w-auto" />} tint="from-tint-blush to-pearl/90" />
-          <JourneyPanel title={l.lossJourneyTitle} points={l.lossJourneyPoints} art={<BotanicalArt className="h-16 w-auto" />} tint="from-tint-lavender to-pearl/90" />
-        </div>
-      </Section>
-
-      {/* ---------- Privacy ---------- */}
-      <Section id="privacy" eyebrow={l.privacyEyebrow} heading={l.privacyHeading}>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {l.privacyPoints.map((p, i) => {
-            const Icon = PRIVACY_ICONS[i];
-            return (
-              <Reveal key={p.title} as="li" delay={i * 0.06}>
-                <GlassCard className="h-full">
-                  <Icon className="h-6 w-6 text-accent" aria-hidden />
-                  <h3 className="mt-3 text-lg font-semibold">{p.title}</h3>
-                  <p className="mt-1 text-muted">{p.text}</p>
-                </GlassCard>
-              </Reveal>
-            );
-          })}
-        </ul>
-      </Section>
-
-      {/* ---------- Limits ---------- */}
-      <Section id="limits" eyebrow={l.notEyebrow} heading={l.notHeading}>
-        <Reveal>
-          <GlassCard padding="lg">
-            <ul className="space-y-3">
-              {l.notPoints.map((p) => (
-                <li key={p} className="flex items-start gap-3 text-lg">
-                  <ShieldCheck className="mt-1 h-5 w-5 flex-none text-accent" aria-hidden />
-                  <span>{p}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 border-t border-line/50 pt-4 font-semibold">{l.emergency}</p>
-          </GlassCard>
-        </Reveal>
-      </Section>
-
-      {/* ---------- Closing call to action ---------- */}
-      <section id="begin" className="page-container py-16 sm:py-24">
-        <Reveal>
-          <GlassCard padding="lg" className="flex flex-col items-center gap-6 text-center">
-            <Orb size={110} particles={4} />
-            <h2 className="holo-text text-3xl font-semibold sm:text-4xl">{l.ctaHeading}</h2>
-            <p className="max-w-lg text-lg text-muted">{l.ctaText}</p>
-            {ctas}
-          </GlassCard>
-        </Reveal>
-      </section>
-
-      <footer className="page-container flex flex-col items-center gap-3 pb-10 text-center text-sm text-muted">
-        <Logo />
-        <p>{strings.app.tagline}</p>
-        <button type="button" onClick={() => setSourcesOpen(true)} className="min-h-[44px] rounded-soft px-3 font-semibold underline underline-offset-4 hover:text-ink">
-          {l.footerSources}
-        </button>
-        <p className="text-muted/90">{s.disclaimer}</p>
-      </footer>
+      <div className="xl:pl-60">
+        {/* ---------- Why ---------- */}
+        <Section id="why" eyebrow={l.whyEyebrow} heading={l.whyHeading} text={l.whyText}>
+          <div className="grid gap-5 md:grid-cols-2">
+            <StoryPanel label={l.birthLabel} said={l.birthSaid} feels={l.birthFeels} art={<SunriseArt className="h-20 w-auto" />} tint="from-tint-blush to-pearl/90" />
+            <StoryPanel label={l.lossLabel} said={l.lossSaid} feels={l.lossFeels} art={<BotanicalArt className="h-20 w-auto" />} tint="from-tint-lavender to-pearl/90" />
+          </div>
+        </Section>
+  
+        {/* ---------- Notice. Name. Connect. ---------- */}
+        <Section id="how" eyebrow={l.howEyebrow} heading={l.howHeading} text={l.howText}>
+          <ol className="grid gap-5 md:grid-cols-3">
+            {l.pillars.map((p, i) => {
+              const Icon = PILLAR_ICONS[i];
+              return (
+                <Reveal key={p.title} as="li" delay={i * 0.08}>
+                  <GlassCard className="h-full">
+                    <span className="grid h-12 w-12 place-items-center rounded-full bg-accent/15 text-accent">
+                      <Icon className="h-6 w-6" aria-hidden />
+                    </span>
+                    <h3 className="mt-4 text-xl font-semibold">
+                      <span className="mr-2 text-accent">{i + 1}.</span>
+                      {p.title}
+                    </h3>
+                    <p className="mt-2 text-muted">{p.text}</p>
+                  </GlassCard>
+                </Reveal>
+              );
+            })}
+          </ol>
+        </Section>
+  
+        {/* ---------- Two journeys ---------- */}
+        <Section id="journeys" eyebrow={l.journeysEyebrow} heading={l.journeysHeading}>
+          <div className="grid gap-5 md:grid-cols-2">
+            <JourneyPanel title={l.birthJourneyTitle} points={l.birthJourneyPoints} art={<SunriseArt className="h-16 w-auto" />} tint="from-tint-blush to-pearl/90" />
+            <JourneyPanel title={l.lossJourneyTitle} points={l.lossJourneyPoints} art={<BotanicalArt className="h-16 w-auto" />} tint="from-tint-lavender to-pearl/90" />
+          </div>
+        </Section>
+  
+        {/* ---------- Privacy ---------- */}
+        <Section id="privacy" eyebrow={l.privacyEyebrow} heading={l.privacyHeading}>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {l.privacyPoints.map((p, i) => {
+              const Icon = PRIVACY_ICONS[i];
+              return (
+                <Reveal key={p.title} as="li" delay={i * 0.06}>
+                  <GlassCard className="h-full">
+                    <Icon className="h-6 w-6 text-accent" aria-hidden />
+                    <h3 className="mt-3 text-lg font-semibold">{p.title}</h3>
+                    <p className="mt-1 text-muted">{p.text}</p>
+                  </GlassCard>
+                </Reveal>
+              );
+            })}
+          </ul>
+        </Section>
+  
+        {/* ---------- Limits ---------- */}
+        <Section id="limits" eyebrow={l.notEyebrow} heading={l.notHeading}>
+          <Reveal>
+            <GlassCard padding="lg">
+              <ul className="space-y-3">
+                {l.notPoints.map((p) => (
+                  <li key={p} className="flex items-start gap-3 text-lg">
+                    <ShieldCheck className="mt-1 h-5 w-5 flex-none text-accent" aria-hidden />
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 border-t border-line/50 pt-4 font-semibold">{l.emergency}</p>
+            </GlassCard>
+          </Reveal>
+        </Section>
+  
+        {/* ---------- Closing call to action ---------- */}
+        <section id="begin" className="page-container py-16 sm:py-24">
+          <Reveal>
+            <GlassCard padding="lg" className="flex flex-col items-center gap-6 text-center">
+              <Orb size={110} particles={4} />
+              <h2 className="holo-text text-3xl font-semibold sm:text-4xl">{l.ctaHeading}</h2>
+              <p className="max-w-lg text-lg text-muted">{l.ctaText}</p>
+              {ctas}
+            </GlassCard>
+          </Reveal>
+        </section>
+  
+        <footer className="page-container flex flex-col items-center gap-3 pb-10 text-center text-sm text-muted">
+          <Logo />
+          <p>{strings.app.tagline}</p>
+          <button type="button" onClick={() => setSourcesOpen(true)} className="min-h-[44px] rounded-soft px-3 font-semibold underline underline-offset-4 hover:text-ink">
+            {l.footerSources}
+          </button>
+          <p className="text-muted/90">{s.disclaimer}</p>
+        </footer>
+      </div>
 
       <HowItWorks open={howOpen} onClose={() => setHowOpen(false)} />
       <SourcesModal open={sourcesOpen} onClose={() => setSourcesOpen(false)} />
