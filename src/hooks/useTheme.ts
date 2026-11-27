@@ -20,7 +20,7 @@ export function useTheme(): number {
     root.dataset.journey = journey;
     root.dataset.mode = isNight ? 'night' : 'light';
     const meta = document.querySelector('meta[name="theme-color"]');
-    meta?.setAttribute('content', isNight ? '#2A2130' : journey === 'loss' ? '#EDE7F6' : '#FFF8F1');
+    meta?.setAttribute('content', isNight ? '#221A29' : journey === 'loss' ? '#EFE6F5' : '#F8F4F0');
 
     const current = `${journey}/${isNight}`;
     if (previous.current === null) {

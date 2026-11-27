@@ -10,29 +10,33 @@
 @tailwind utilities;
 
 /* Registered colour properties so the page background can fade between journeys */
-@property --bg-1 { syntax: '<color>'; inherits: true; initial-value: #fff8f1; }
-@property --bg-2 { syntax: '<color>'; inherits: true; initial-value: #fbe3d6; }
-@property --bg-3 { syntax: '<color>'; inherits: true; initial-value: #ede7f6; }
-@property --halo { syntax: '<color>'; inherits: true; initial-value: #f5bfd2; }
-@property --holo-angle { syntax: '<angle>'; inherits: false; initial-value: 120deg; }
+@property --bg-1 { syntax: '<color>'; inherits: true; initial-value: #f8f4f0; }
+@property --bg-2 { syntax: '<color>'; inherits: true; initial-value: #f6dde8; }
+@property --bg-3 { syntax: '<color>'; inherits: true; initial-value: #eae1f4; }
+@property --halo { syntax: '<color>'; inherits: true; initial-value: #f3cbdd; }
+@property --holo-angle { syntax: '<angle>'; inherits: false; initial-value: 135deg; }
 
-/* ---------- Theme tokens ---------- */
-/* Birth (default, light) */
+/* ---------- Theme tokens ----------
+   Palette: Lavender #C8B6E2 · Lilac #A98CC3 · Blush #F3CBDD · Pearl #F8F4F0 · Plum #624A72
+   Contrast (WCAG AA): ink #3F2E4B ≈ 12:1 and muted #6A5579 ≈ 6:1 on pearl;
+   white on the plum accent ≈ 7.7:1. Lilac is used for glow and icons, never behind small text. */
+
+/* Birth journey (light): pearl warming into blush */
 :root {
-  --bg-1: #fff8f1;
-  --bg-2: #fbe3d6;
-  --bg-3: #f4f0fa;
-  --halo: #f5bfd2;
+  --bg-1: #f8f4f0;
+  --bg-2: #f6dde8;
+  --bg-3: #efe6f5;
+  --halo: #f3cbdd;
 
-  --c-ink: 59 47 63;          /* plum */
-  --c-muted: 94 79 98;        /* 7:1 on cream */
-  --c-accent: 185 78 55;      /* coral-deep: white text passes AA */
+  --c-ink: 63 46 75;          /* deep plum #3F2E4B */
+  --c-muted: 106 85 121;      /* #6A5579 */
+  --c-accent: 98 74 114;      /* plum #624A72 */
   --c-on-accent: 255 255 255;
-  --c-surface: 255 251 247;
+  --c-surface: 253 250 251;
   --c-surface-strong: 255 255 255;
   --c-line: 255 255 255;
-  --c-glow: 232 115 90;       /* coral */
-  --c-shadow: 150 80 70;
+  --c-glow: 169 140 195;      /* lilac */
+  --c-shadow: 98 74 114;
   --c-error: 158 58 78;
 
   --glass-hi: 0.55;
@@ -43,35 +47,34 @@
   color-scheme: light;
 }
 
-/* Loss journey (light) — lavender, mauve, cream */
+/* Loss journey (light): pearl into lavender */
 :root[data-journey='loss'] {
-  --bg-1: #fff8f1;
-  --bg-2: #ede7f6;
-  --bg-3: #e6dcef;
-  --halo: #c8b8f2;
+  --bg-1: #f8f4f0;
+  --bg-2: #e9e0f4;
+  --bg-3: #e2d7ef;
+  --halo: #c8b6e2;
 
-  --c-surface: 252 250 255;
-  --c-glow: 185 166 197;      /* mauve */
-  --c-shadow: 90 70 120;
+  --c-surface: 251 249 255;
+  --c-glow: 200 182 226;      /* lavender */
 }
 
-/* Night mode — dark plum, muted coral, soft lavender. Never pure black. */
+/* Night mode: deep plum, soft lavender and blush light. Never pure black. */
 :root[data-mode='night'] {
-  --bg-1: #2a2130;
-  --bg-2: #3b2f3f;
-  --bg-3: #33283a;
-  --halo: #6b4f63;
+  --bg-1: #221a29;
+  --bg-2: #33263d;
+  --bg-3: #2b2034;
+  --halo: #4f3b5e;
 
-  --c-ink: 244 240 250;       /* pearl */
-  --c-muted: 207 195 214;
-  --c-accent: 229 154 133;    /* muted coral */
-  --c-on-accent: 42 33 48;
-  --c-surface: 72 58 78;
-  --c-surface-strong: 84 68 90;
-  --c-line: 200 184 242;
-  --c-glow: 229 154 133;
+  --c-ink: 248 244 240;       /* pearl */
+  --c-muted: 214 202 226;
+  --c-accent: 243 203 221;    /* blush — dark text on it */
+  --c-on-accent: 43 33 51;
+  --c-surface: 62 48 72;
+  --c-surface-strong: 74 58 86;
+  --c-line: 200 182 226;
+  --c-glow: 169 140 195;
   --c-shadow: 10 5 15;
-  --c-error: 245 191 210;
+  --c-error: 243 203 221;
 
   /* dimmed glow at night */
   --glass-hi: 0.08;
@@ -82,9 +85,9 @@
   color-scheme: dark;
 }
 :root[data-mode='night'][data-journey='loss'] {
-  --halo: #4f4466;
-  --c-accent: 200 184 242;    /* soft lavender */
-  --c-glow: 200 184 242;
+  --halo: #3f3456;
+  --c-accent: 200 182 226;    /* lavender */
+  --c-glow: 200 182 226;
 }
 
 /* ---------- Base ---------- */
@@ -99,12 +102,9 @@
   body {
     @apply font-body text-base text-ink antialiased;
     min-height: 100dvh;
+    /* The gradient lives on a fixed layer (body::before) instead of
+       background-attachment: fixed, which repaints the whole page on scroll */
     background-color: var(--bg-1);
-    background-image:
-      radial-gradient(60rem 40rem at 85% -10%, color-mix(in srgb, var(--halo) 55%, transparent), transparent 70%),
-      radial-gradient(50rem 36rem at -10% 110%, color-mix(in srgb, var(--bg-3) 90%, transparent), transparent 70%),
-      linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 100%);
-    background-attachment: fixed;
     overflow-x: hidden;
   }
   h1, h2, h3, h4 {
@@ -131,9 +131,16 @@
       linear-gradient(135deg, rgb(255 255 255 / var(--glass-hi)) 0%, transparent 38%),
       linear-gradient(160deg, rgb(var(--c-surface) / 0.8), rgb(var(--c-surface) / 0.64));
     border: 1px solid transparent;
-    -webkit-backdrop-filter: blur(22px) saturate(160%);
-    backdrop-filter: blur(22px) saturate(160%);
+    /* Moderate blur: backdrop-filter cost grows with radius and is paid on every repaint behind the glass */
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
     @apply shadow-glass;
+  }
+  @media (max-width: 640px) {
+    .glass {
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
   }
   /* Iridescent 1px rim (pearl → ice → pink → peach → lavender) */
   .glass::before {
@@ -143,29 +150,26 @@
     z-index: -1;
     border-radius: inherit;
     padding: 1.5px;
-    background: conic-gradient(from var(--holo-angle), #b3a0f0, #8fd6ee, #f4f0fa, #f2a3c2, #f6b89c, #b3a0f0);
+    background: conic-gradient(from var(--holo-angle), #b9a2dc, #cde0f2, #f8f4f0, #eeb6cf, #f3cbdd, #b9a2dc);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     opacity: var(--rim-opacity);
     pointer-events: none;
   }
-  /* Holographic sheen that drifts across on hover */
+  /* Holographic sheen that glows in on hover (opacity only, so it runs on the compositor) */
   .glass::after {
     content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
     border-radius: inherit;
-    background: linear-gradient(115deg, transparent 30%, rgb(188 233 245 / 0.22) 44%, rgb(255 255 255 / 0.3) 50%, rgb(245 191 210 / 0.22) 56%, transparent 70%);
-    background-size: 250% 100%;
-    background-position: 100% 0;
-    opacity: var(--sheen-opacity);
-    transition: background-position 1.2s ease;
+    background: linear-gradient(115deg, transparent 22%, rgb(213 230 245 / 0.24) 40%, rgb(255 255 255 / 0.32) 50%, rgb(243 203 221 / 0.24) 60%, transparent 78%);
+    opacity: 0;
+    transition: opacity 500ms ease;
     pointer-events: none;
   }
-  .glass:hover::before { animation: holo-rim 6s linear infinite; }
-  .glass:hover::after { background-position: 0 0; }
+  .glass:hover::after { opacity: var(--sheen-opacity); }
 
   /* Solid-enough backing when blur is unsupported, so text keeps AA contrast */
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -183,7 +187,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(110deg, transparent 25%, rgb(255 255 255 / 0.28) 42%, rgb(188 233 245 / 0.3) 50%, rgb(245 191 210 / 0.3) 58%, transparent 75%);
+    background: linear-gradient(110deg, transparent 25%, rgb(255 255 255 / 0.28) 42%, rgb(213 230 245 / 0.3) 50%, rgb(243 203 221 / 0.3) 58%, transparent 75%);
     transform: translateX(-120%);
     transition: transform 900ms ease;
   }
@@ -192,13 +196,13 @@
 
   /* Iridescent text — every stop stays dark (light in night mode) for AA contrast */
   .holo-text {
-    background: linear-gradient(100deg, #3b2f3f 0%, #6e4f7d 40%, #9b4a5e 70%, #b94e37 100%);
+    background: linear-gradient(100deg, #3f2e4b 0%, #624a72 40%, #8e6fae 70%, #9c5f86 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
   :root[data-mode='night'] .holo-text {
-    background-image: linear-gradient(100deg, #f4f0fa 0%, #c8b8f2 40%, #f5bfd2 70%, #fbe3d6 100%);
+    background-image: linear-gradient(100deg, #f8f4f0 0%, #e2d6f0 35%, #c8b6e2 65%, #f3cbdd 100%);
   }
 
   .page-container {
@@ -206,29 +210,23 @@
   }
 }
 
-/* ---------- Aurora: slow drifting light behind everything ---------- */
+/* ---------- Page light: theme gradient + aurora on one fixed, static layer ----------
+   Static on purpose: anything moving behind glass forces every glass surface to
+   re-blur each frame, which is what made the app feel laggy. */
 body::before {
   content: '';
   position: fixed;
-  inset: -15%;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
+  transform: translateZ(0); /* own compositor layer: scrolling never repaints it */
   background:
-    radial-gradient(32% 28% at 18% 22%, rgb(188 233 245 / 0.55), transparent 70%),
-    radial-gradient(30% 26% at 82% 18%, rgb(200 184 242 / 0.6), transparent 70%),
-    radial-gradient(34% 30% at 72% 82%, rgb(245 191 210 / 0.55), transparent 70%),
-    radial-gradient(30% 30% at 12% 86%, rgb(251 227 214 / 0.7), transparent 70%);
-  filter: blur(40px);
-  opacity: var(--aurora-opacity);
-  animation: aurora 48s ease-in-out infinite alternate;
-}
-@keyframes aurora {
-  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
-  50% { transform: translate3d(3%, -2%, 0) rotate(6deg) scale(1.05); }
-  100% { transform: translate3d(-3%, 2%, 0) rotate(-4deg) scale(1); }
-}
-@keyframes holo-rim {
-  to { --holo-angle: 480deg; }
+    radial-gradient(38% 34% at 16% 20%, rgb(169 140 195 / calc(0.32 * var(--aurora-opacity))), transparent 72%),
+    radial-gradient(36% 32% at 84% 14%, rgb(200 182 226 / calc(0.55 * var(--aurora-opacity))), transparent 72%),
+    radial-gradient(40% 36% at 74% 86%, rgb(243 203 221 / calc(0.5 * var(--aurora-opacity))), transparent 72%),
+    radial-gradient(36% 36% at 10% 90%, rgb(248 228 236 / calc(0.65 * var(--aurora-opacity))), transparent 72%),
+    radial-gradient(60rem 40rem at 85% -10%, color-mix(in srgb, var(--halo) 55%, transparent), transparent 70%),
+    linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 100%);
 }
 
 /* ---------- Holographic pedestal under the Welcome orb ---------- */
@@ -238,11 +236,11 @@ body::before {
   aspect-ratio: 3.4 / 1;
   border-radius: 50%;
   background:
-    radial-gradient(closest-side, rgb(255 255 255 / 0.85), rgb(244 240 250 / 0.5) 35%, transparent 72%),
-    repeating-radial-gradient(closest-side, transparent 0 10%, rgb(200 184 242 / 0.55) 10.5% 11.2%, transparent 11.7% 18%);
+    radial-gradient(closest-side, rgb(255 255 255 / 0.85), rgb(248 244 240 / 0.5) 35%, transparent 72%),
+    repeating-radial-gradient(closest-side, transparent 0 10%, rgb(200 182 226 / 0.55) 10.5% 11.2%, transparent 11.7% 18%);
   -webkit-mask: radial-gradient(closest-side, #000 72%, transparent 100%);
   mask: radial-gradient(closest-side, #000 72%, transparent 100%);
-  box-shadow: 0 0 60px 10px rgb(200 184 242 / 0.35);
+  box-shadow: 0 0 60px 10px rgb(200 182 226 / 0.35);
 }
 .holo-pedestal::before {
   /* inner iridescent ring */
@@ -251,7 +249,7 @@ body::before {
   inset: 22% 26%;
   border-radius: 50%;
   border: 2px solid transparent;
-  background: conic-gradient(from 90deg, #c8b8f2, #bce9f5, #f5bfd2, #e8735a, #c8b8f2) border-box;
+  background: conic-gradient(from 90deg, #c8b6e2, #d5e6f5, #f3cbdd, #a98cc3, #c8b6e2) border-box;
   -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -266,13 +264,25 @@ body::before {
   width: 46%;
   height: 70%;
   transform: translateX(-50%);
-  background: linear-gradient(to top, rgb(244 240 250 / 0.7), rgb(200 184 242 / 0.18) 55%, transparent);
+  background: linear-gradient(to top, rgb(248 244 240 / 0.7), rgb(200 182 226 / 0.18) 55%, transparent);
   filter: blur(14px);
   border-radius: 40% 40% 0 0;
   pointer-events: none;
 }
 :root[data-mode='night'] .holo-pedestal { opacity: 0.6; }
 :root[data-mode='night'] .holo-beam { opacity: 0.35; }
+
+/* ---------- Printable summary (My journey → Export) ---------- */
+.print-area { display: none; }
+@media print {
+  @page { margin: 14mm; }
+  body.has-print-summary { background: #fff !important; }
+  body.has-print-summary::before { display: none; }
+  body.has-print-summary > *:not(.print-area) { display: none !important; }
+  body.has-print-summary .print-area { display: block; }
+  .summary-doc { padding: 0 !important; }
+  .summary-doc tr { break-inside: avoid; }
+}
 
 /* Soft glow wash when the journey or night mode changes */
 .theme-glow {

@@ -23,6 +23,10 @@ export function Modal({ open, onClose, title, children, footer, hideClose, size 
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
+  // Keep the latest onClose without re-running the focus effect on every parent render
+  // (re-running it stole focus from inputs while typing).
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     if (!open) return;
@@ -32,7 +36,7 @@ export function Modal({ open, onClose, title, children, footer, hideClose, size 
     requestAnimationFrame(() => (panel?.querySelector<HTMLElement>(FOCUSABLE) ?? panel)?.focus());
 
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') onCloseRef.current();
       if (e.key === 'Tab' && panel) {
         const items = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE));
         if (items.length === 0) return;
@@ -55,7 +59,7 @@ export function Modal({ open, onClose, title, children, footer, hideClose, size 
       document.body.style.overflow = prevOverflow;
       previouslyFocused?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   return createPortal(
     <AnimatePresence>

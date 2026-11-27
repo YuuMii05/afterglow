@@ -25,13 +25,13 @@ export function Logo({ compact = false }: { compact?: boolean }) {
       <svg viewBox="0 0 40 40" className="h-9 w-9" aria-hidden>
         <defs>
           <radialGradient id={gradientId} cx="38%" cy="32%" r="70%">
-            <stop offset="0" stopColor="#FFF8F1" />
-            <stop offset=".5" stopColor="#F5BFD2" />
-            <stop offset="1" stopColor="#C8B8F2" />
+            <stop offset="0" stopColor="#F8F4F0" />
+            <stop offset=".5" stopColor="#F3CBDD" />
+            <stop offset="1" stopColor="#C8B6E2" />
           </radialGradient>
         </defs>
         <circle cx="20" cy="20" r="12" fill={`url(#${gradientId})`} />
-        <ellipse cx="20" cy="20" rx="18" ry="5.5" fill="none" stroke="#E8735A" strokeWidth="1.4" opacity=".75" transform="rotate(-18 20 20)" />
+        <ellipse cx="20" cy="20" rx="18" ry="5.5" fill="none" stroke="#A98CC3" strokeWidth="1.4" opacity=".75" transform="rotate(-18 20 20)" />
       </svg>
       {!compact && <span className="holo-text">{strings.app.name}</span>}
     </span>

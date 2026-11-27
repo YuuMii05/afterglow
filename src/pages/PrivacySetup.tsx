@@ -2,6 +2,7 @@ import { ArrowLeft, Globe, KeyRound, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/Button';
+import { Stepper } from '../components/Stepper';
 import { GlassCard } from '../components/GlassCard';
 import { PinField } from '../components/PinField';
 import { Toggle } from '../components/Toggle';
@@ -41,6 +42,7 @@ export default function PrivacySetup() {
       <Button variant="ghost" onClick={() => navigate(routes.story)} icon={<ArrowLeft className="h-5 w-5" aria-hidden />} className="-ml-3 mb-6">
         {s.back}
       </Button>
+      <Stepper current={2} />
       <h1 className="text-3xl font-semibold sm:text-4xl">{s.heading}</h1>
 
       <ul className="mt-6 space-y-3">

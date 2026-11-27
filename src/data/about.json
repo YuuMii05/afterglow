@@ -1,0 +1,87 @@
+{
+  "about": {
+    "title": "About Afterglow",
+    "paragraphs": [
+      "Afterglow is a gentle, private companion for women in the months after childbirth or pregnancy loss. Its philosophy is simple: notice, name, connect.",
+      "It helps you notice how you feel with a daily mood and a weekly check-in, name it with short sourced information, and connect with the people close to you and with professionals.",
+      "Afterglow is not a medical device. It does not diagnose or treat anything, and it never replaces a midwife, doctor or psychologist.",
+      "This is a prototype built for Midnight Minds 2026 (Direction 01: Mental health and well-being)."
+    ]
+  },
+  "sources": {
+    "title": "About this information",
+    "intro": "Every card shows its source. These are the sources Afterglow's content and check-in are based on. Card texts are plain-language summaries and still need review by a midwife or psychologist before any real launch.",
+    "items": [
+      {
+        "name": "Cox, J.L., Holden, J.M., & Sagovsky, R. (1987). Detection of postnatal depression: Development of the 10-item Edinburgh Postnatal Depression Scale. British Journal of Psychiatry, 150, 782-786.",
+        "url": "https://doi.org/10.1192/bjp.150.6.782",
+        "use": "The weekly check-in (EPDS) and its scoring."
+      },
+      {
+        "name": "World Health Organization: Maternal mental health",
+        "url": "https://www.who.int/teams/mental-health-and-substance-use/promotion-prevention/maternal-mental-health",
+        "use": "Background on perinatal mental health."
+      },
+      {
+        "name": "UN News (WHO): New guide to support perinatal mental health care",
+        "url": "https://news.un.org/en/node/1127041",
+        "use": "Background on perinatal mental health."
+      },
+      {
+        "name": "NHS: Postnatal depression",
+        "url": "https://www.nhs.uk/mental-health/conditions/post-natal-depression/overview/",
+        "use": "Birth-journey and shared cards."
+      },
+      {
+        "name": "NHS: Miscarriage",
+        "url": "https://www.nhs.uk/conditions/miscarriage/",
+        "use": "Loss-journey cards."
+      },
+      {
+        "name": "NI Direct: Miscarriage",
+        "url": "https://www.nidirect.gov.uk/conditions/miscarriage",
+        "use": "Background on pregnancy loss."
+      },
+      {
+        "name": "NovoPsych: EPDS scoring and interpretation (cut-offs 10 and 13, item 10)",
+        "url": "",
+        "use": "Check-in result bands and the separate item 10 safety check."
+      },
+      {
+        "name": "American Academy of Pediatrics: EPDS screening tool profile",
+        "url": "",
+        "use": "Check-in background."
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "updated": "Prototype version",
+    "sections": [
+      {
+        "heading": "What Afterglow stores",
+        "text": "Your journey and its date, your settings, your daily moods and tags, your check-in answers and scores, any draft check-in, your favourite cards, and anything you write in your memory space."
+      },
+      {
+        "heading": "Where it is stored",
+        "text": "Only in this browser on this device (its local storage). There is no account, no server and no cloud copy. If you clear your browser data or change device, it is gone."
+      },
+      {
+        "heading": "What is sent anywhere",
+        "text": "Nothing. Afterglow makes no network requests with your data, and has no analytics, ads or trackers. Fonts are bundled with the app. Links you choose to open (a source, a website, WhatsApp or text message) open outside Afterglow, and only carry what you decide to send."
+      },
+      {
+        "heading": "Your PIN",
+        "text": "If you set a PIN, only a salted hash of it is stored (PBKDF2 with SHA-256), never the PIN itself. The PIN stops someone casually opening Afterglow on this device. Your data is not encrypted in this prototype."
+      },
+      {
+        "heading": "Discreet mode",
+        "text": "Discreet mode changes the tab title and in-app logo to \"Notes\" and hides journey wording. A web app cannot change its icon on your home screen."
+      },
+      {
+        "heading": "Deleting your data",
+        "text": "Settings → Delete all personal data removes everything Afterglow has stored on this device, straight away."
+      }
+    ]
+  }
+}

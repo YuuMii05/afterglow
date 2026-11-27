@@ -46,7 +46,7 @@ export function MoodSelector({ value, onChange, label }: MoodSelectorProps) {
               selected ? 'border-accent bg-surface-strong shadow-glow' : 'border-transparent bg-surface-strong/50 hover:bg-surface-strong/80'
             }`}
           >
-            <span className="grid h-12 w-12 place-items-center rounded-full text-plum transition" style={{ background: m.color }}>
+            <span className="grid h-12 w-12 place-items-center rounded-full text-plum-deep transition" style={{ background: m.color }}>
               <MoodFace mouth={m.mouth} className="h-9 w-9" />
             </span>
             <span className="text-center text-[0.8rem] font-semibold leading-tight text-ink sm:text-sm">{m.label}</span>

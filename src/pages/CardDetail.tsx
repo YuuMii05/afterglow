@@ -1,29 +1,34 @@
 import { ArrowLeft, ExternalLink } from 'lucide-react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { Button } from '../components/Button';
+import { FavouriteButton } from '../components/FavouriteButton';
 import { GlassCard } from '../components/GlassCard';
 import { CardArt } from '../components/Illustrations';
 import strings from '../data/strings.json';
 import { routes } from '../navigation';
 import { getCard } from '../services/content';
+import { getFavourites } from '../services/records';
 
 const s = strings.card;
 
-// Phase 2: detail view (reached from Home and Results). Library, search, filters and favourites come in Phase 3.
 export default function CardDetail() {
   const { id = '' } = useParams();
-  const navigate = useNavigate();
   const card = getCard(id);
-  const back = () => (window.history.length > 1 ? navigate(-1) : navigate(routes.home));
+  const [saved, setSaved] = useState(() => getFavourites().includes(id));
+
+  const back = (
+    <Button to={routes.cards} variant="ghost" icon={<ArrowLeft className="h-5 w-5" aria-hidden />} className="-ml-3 mb-4">
+      {s.back}
+    </Button>
+  );
 
   if (!card) {
     return (
       <div className="page-container max-w-2xl">
+        {back}
         <GlassCard>
           <p>{s.notFound}</p>
-          <Button onClick={back} variant="secondary" className="mt-4">
-            {s.back}
-          </Button>
         </GlassCard>
       </div>
     );
@@ -33,11 +38,12 @@ export default function CardDetail() {
 
   return (
     <div className="page-container max-w-2xl">
-      <Button variant="ghost" onClick={back} icon={<ArrowLeft className="h-5 w-5" aria-hidden />} className="-ml-3 mb-4">
-        {s.back}
-      </Button>
+      {back}
       <GlassCard as="article" padding="lg">
-        <CardArt name={card.illustration} className="h-16 w-16 text-accent" />
+        <div className="flex items-start justify-between gap-4">
+          <CardArt name={card.illustration} className="h-16 w-16 text-accent" />
+          <FavouriteButton cardId={card.id} cardTitle={card.title} saved={saved} onChange={setSaved} />
+        </div>
         <div className="mt-4 flex flex-wrap gap-2 text-sm font-semibold">
           <span className="rounded-full bg-surface-strong px-3 py-1 text-muted">{journeyLabel}</span>
           <span className="rounded-full bg-surface-strong px-3 py-1 text-muted">{s[card.category]}</span>

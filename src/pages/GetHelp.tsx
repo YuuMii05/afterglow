@@ -30,11 +30,11 @@ export default function GetHelp() {
         <p className="mt-3 text-lg text-muted">{s.intro}</p>
       </header>
 
-      <section aria-labelledby="urgent" className="rounded-card bg-plum p-6 text-atmo-pearl shadow-lift sm:p-8">
+      <section aria-labelledby="urgent" className="rounded-card bg-plum p-6 text-pearl shadow-lift sm:p-8">
         <div className="flex items-start gap-3">
-          <Siren className="mt-1 h-6 w-6 flex-none text-atmo-pink" aria-hidden />
+          <Siren className="mt-1 h-6 w-6 flex-none text-blush" aria-hidden />
           <div>
-            <h2 id="urgent" className="text-xl font-semibold text-atmo-pearl">
+            <h2 id="urgent" className="text-xl font-semibold text-pearl">
               {s.urgentTitle}
             </h2>
             <p className="mt-2">{hasEmergency ? s.urgentText : s.noVerifiedEmergency}</p>
@@ -102,7 +102,7 @@ function ContactActions({ contact, onDark = false }: { contact: HelpContact; onD
   return (
     <div className="flex flex-wrap gap-3">
       {contact.phone && (
-        <Button href={telHref(contact.phone)} icon={<Phone className="h-5 w-5" aria-hidden />} className={onDark ? '!bg-atmo-pearl !text-plum' : ''}>
+        <Button href={telHref(contact.phone)} icon={<Phone className="h-5 w-5" aria-hidden />} className={onDark ? '!bg-pearl !text-plum-deep' : ''}>
           {s.call} {contact.phone}
         </Button>
       )}

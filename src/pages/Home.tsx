@@ -16,7 +16,7 @@ import { routes } from '../navigation';
 import { cardOfTheDay } from '../services/content';
 import { formatDate, todayISO } from '../services/dates';
 import { fill } from '../services/format';
-import { getDraft, getLatestCheckin, getMood, getMoodList, saveMood } from '../services/records';
+import { getDraft, getLatestCheckin, getMood, getMoodList, saveMood, upcomingDifficultDates } from '../services/records';
 
 const s = strings.home;
 
@@ -31,6 +31,7 @@ export default function Home() {
   const { settings } = useApp();
   const latest = getLatestCheckin();
   const checkinDue = latest !== null && latest.nextDue <= todayISO();
+  const difficultDates = settings.dateReminders ? upcomingDifficultDates() : [];
 
   return (
     <div className="page-container space-y-6">
@@ -55,6 +56,18 @@ export default function Home() {
           </Button>
         </GlassCard>
       )}
+
+      {difficultDates.map(({ entry, on }) => (
+        <GlassCard key={entry.id} className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex items-center gap-3 font-semibold">
+            <CardArt name={entry.symbol} className="h-6 w-6 flex-none text-accent" />
+            {fill(strings.memory.reminderBanner, { date: formatDate(on, { day: 'numeric', month: 'long' }) })}
+          </p>
+          <Button to={routes.sayit} variant="secondary">
+            {strings.memory.reminderAction}
+          </Button>
+        </GlassCard>
+      ))}
 
       <div className="grid gap-6 lg:grid-cols-5">
         <MoodCard journey={journey} className="lg:col-span-3" />

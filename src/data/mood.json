@@ -1,14 +1,49 @@
 {
   "levels": [
-    { "level": 1, "label": "Very difficult", "color": "#B9A6C5", "mouth": -1 },
-    { "level": 2, "label": "Difficult", "color": "#C8B8F2", "mouth": -0.5 },
-    { "level": 3, "label": "Okay", "color": "#BCE9F5", "mouth": 0 },
-    { "level": 4, "label": "Good", "color": "#F5BFD2", "mouth": 0.55 },
-    { "level": 5, "label": "Hopeful", "color": "#F7C9B4", "mouth": 1 }
+    {
+      "level": 1,
+      "label": "Very difficult",
+      "color": "#A98CC3",
+      "mouth": -1
+    },
+    {
+      "level": 2,
+      "label": "Difficult",
+      "color": "#C8B6E2",
+      "mouth": -0.5
+    },
+    {
+      "level": 3,
+      "label": "Okay",
+      "color": "#E2D9EC",
+      "mouth": 0
+    },
+    {
+      "level": 4,
+      "label": "Good",
+      "color": "#EEC3D7",
+      "mouth": 0.55
+    },
+    {
+      "level": 5,
+      "label": "Hopeful",
+      "color": "#F8DDE8",
+      "mouth": 1
+    }
   ],
   "tags": {
-    "shared": ["Tired", "Anxious", "Lonely", "Okay", "Hopeful"],
-    "birth": ["Overwhelmed by the baby"],
-    "loss": ["Difficult day"]
+    "shared": [
+      "Tired",
+      "Anxious",
+      "Lonely",
+      "Okay",
+      "Hopeful"
+    ],
+    "birth": [
+      "Overwhelmed by the baby"
+    ],
+    "loss": [
+      "Difficult day"
+    ]
   }
 }

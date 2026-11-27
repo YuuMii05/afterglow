@@ -3,11 +3,11 @@
 
 .orb {
   --orb-size: 220px;
-  --orb-core: #fff8f1;
-  --orb-mid: #f5bfd2;
-  --orb-edge: #c8b8f2;
-  --orb-ring: #e8735a;
-  --orb-aura: #f5bfd2;
+  --orb-core: #f8f4f0;
+  --orb-mid: #f3cbdd;
+  --orb-edge: #c8b6e2;
+  --orb-ring: #a98cc3;
+  --orb-aura: #f3cbdd;
   --orb-intensity: 0.55;
 
   position: relative;
@@ -18,13 +18,13 @@
 }
 
 /* State tones: colour / brightness only — never alarming */
-.orb[data-state='progress'] { --orb-aura: #c8b8f2; }
-.orb[data-state='low']      { --orb-mid: #f5d6c8; --orb-edge: #bce9f5; --orb-aura: #bce9f5; --orb-intensity: 0.6; }
-.orb[data-state='elevated'] { --orb-mid: #f5bfd2; --orb-edge: #c8b8f2; --orb-aura: #c8b8f2; --orb-intensity: 0.5; }
-.orb[data-state='high']     { --orb-mid: #e6d6f0; --orb-edge: #b9a6c5; --orb-aura: #b9a6c5; --orb-intensity: 0.45; }
+.orb[data-state='progress'] { --orb-aura: #c8b6e2; }
+.orb[data-state='low']      { --orb-mid: #f8e6ee; --orb-edge: #c8b6e2; --orb-aura: #f3cbdd; --orb-intensity: 0.6; }
+.orb[data-state='elevated'] { --orb-mid: #f3cbdd; --orb-edge: #c8b6e2; --orb-aura: #c8b6e2; --orb-intensity: 0.5; }
+.orb[data-state='high']     { --orb-mid: #e2d6f0; --orb-edge: #a98cc3; --orb-aura: #a98cc3; --orb-intensity: 0.45; }
 
-:root[data-journey='loss'] .orb { --orb-mid: #e6dcef; --orb-ring: #b9a6c5; --orb-aura: #c8b8f2; }
-:root[data-mode='night'] .orb   { --orb-intensity: 0.32; --orb-core: #f4f0fa; }
+:root[data-journey='loss'] .orb { --orb-mid: #e3d8f0; --orb-ring: #a98cc3; --orb-aura: #c8b6e2; }
+:root[data-mode='night'] .orb   { --orb-intensity: 0.32; --orb-core: #f8f4f0; }
 
 .orb__aura {
   position: absolute;
@@ -41,6 +41,7 @@
   position: absolute;
   inset: 0;
   animation: orb-float 9s ease-in-out infinite;
+  will-change: transform;
 }
 
 .orb__sphere {
@@ -52,9 +53,9 @@
     radial-gradient(circle at 70% 78%, color-mix(in srgb, var(--orb-edge) 85%, transparent) 0%, transparent 55%),
     radial-gradient(circle at 45% 45%, var(--orb-core) 0%, var(--orb-mid) 48%, var(--orb-edge) 100%);
   box-shadow:
-    inset -12px -16px 40px rgb(120 90 160 / 0.25),
+    inset -12px -16px 40px rgb(98 74 114 / 0.25),
     inset 10px 12px 30px rgb(255 255 255 / 0.6),
-    0 20px 60px -20px rgb(120 80 120 / 0.45);
+    0 20px 60px -20px rgb(98 74 114 / 0.45);
   overflow: hidden;
   transition: filter 600ms ease, background 900ms ease;
 }
@@ -68,6 +69,7 @@
   background: radial-gradient(circle, rgb(255 255 255 / 0.85), transparent 65%);
   filter: blur(10px);
   animation: orb-inner 12s ease-in-out infinite;
+  will-change: transform; /* blur is rasterised once, then only moved */
 }
 /* Pearl sheen */
 .orb__sphere::after {
@@ -76,9 +78,10 @@
   inset: 0;
   border-radius: 50%;
   /* Iridescent film: shifting pearl / ice / pink / lavender reflections */
-  background: conic-gradient(from 200deg, rgb(188 233 245 / 0.55), rgb(200 184 242 / 0.2) 18%, rgb(245 191 210 / 0.55) 36%, rgb(244 240 250 / 0.2) 52%, rgb(251 227 214 / 0.5) 68%, rgb(200 184 242 / 0.45) 84%, rgb(188 233 245 / 0.55));
+  background: conic-gradient(from 200deg, rgb(213 230 245 / 0.55), rgb(200 182 226 / 0.2) 18%, rgb(243 203 221 / 0.55) 36%, rgb(248 244 240 / 0.2) 52%, rgb(248 228 236 / 0.5) 68%, rgb(200 182 226 / 0.45) 84%, rgb(213 230 245 / 0.55));
   mix-blend-mode: overlay;
-  animation: orb-spin 40s linear infinite, orb-hue 18s ease-in-out infinite alternate;
+  animation: orb-spin 40s linear infinite;
+  will-change: transform;
 }
 
 .orb__ring {
@@ -129,10 +132,6 @@
 }
 @keyframes orb-spin {
   to { transform: rotate(360deg); }
-}
-@keyframes orb-hue {
-  from { filter: hue-rotate(-20deg); }
-  to { filter: hue-rotate(25deg); }
 }
 @keyframes orb-ring {
   from { transform: translate(-50%, -50%) rotateX(74deg) rotateZ(0deg); }

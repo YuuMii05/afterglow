@@ -6,20 +6,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Brand palette (primary)
-        peach: '#FBE3D6',
-        coral: { DEFAULT: '#E8735A', deep: '#B94E37' },
-        lavender: '#EDE7F6',
-        cream: '#FFF8F1',
-        plum: { DEFAULT: '#3B2F3F', deep: '#2A2130' },
-        // Atmospheric (glow / light only)
-        atmo: {
-          lavender: '#C8B8F2',
-          ice: '#BCE9F5',
-          pearl: '#F4F0FA',
-          mauve: '#B9A6C5',
-          pink: '#F5BFD2',
-        },
+        // Brand palette
+        lavender: '#C8B6E2',
+        lilac: '#A98CC3',
+        blush: '#F3CBDD',
+        pearl: '#F8F4F0',
+        plum: { DEFAULT: '#624A72', deep: '#3F2E4B', night: '#221A29' },
+        // Soft tints of the palette for large surfaces
+        tint: { lavender: '#EFE6F5', blush: '#F8E3EC' },
         // Semantic tokens, driven by the active journey / night theme
         ink: v('--c-ink'),
         muted: v('--c-muted'),
@@ -48,7 +42,7 @@ export default {
       },
       boxShadow: {
         glass:
-          '0 10px 40px -12px rgb(var(--c-shadow) / 0.28), 0 0 30px -10px rgb(200 184 242 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.45)',
+          '0 10px 40px -12px rgb(var(--c-shadow) / 0.28), 0 0 30px -10px rgb(200 182 226 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.45)',
         lift: '0 18px 50px -16px rgb(var(--c-shadow) / 0.38), inset 0 1px 0 rgb(255 255 255 / 0.4)',
         glow: '0 0 0 1px rgb(var(--c-glow) / 0.35), 0 8px 30px -6px rgb(var(--c-glow) / 0.55)',
       },

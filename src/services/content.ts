@@ -25,6 +25,24 @@ export function getCard(id: string): SupportCard | undefined {
   return CARDS.find((c) => c.id === id);
 }
 
+export type CardFilter = 'all' | 'birth' | 'loss' | 'emotional' | 'professional' | 'saved';
+
+/** "Birth/Loss journey" include shared cards. Category filters stay within her own journey,
+ *  so loss-journey users only see birth cards when they choose "All" or "Birth journey". */
+export function filterCards(cards: SupportCard[], filter: CardFilter, journey: Journey, favourites: string[], query: string): SupportCard[] {
+  const own = (c: SupportCard) => c.journey === journey || c.journey === 'shared';
+  const byFilter: Record<CardFilter, (c: SupportCard) => boolean> = {
+    all: () => true,
+    birth: (c) => c.journey === 'birth' || c.journey === 'shared',
+    loss: (c) => c.journey === 'loss' || c.journey === 'shared',
+    emotional: (c) => own(c) && c.category === 'emotional',
+    professional: (c) => own(c) && c.category === 'professional',
+    saved: (c) => favourites.includes(c.id),
+  };
+  const q = query.trim().toLowerCase();
+  return cards.filter(byFilter[filter]).filter((c) => !q || c.title.toLowerCase().includes(q) || c.body.toLowerCase().includes(q));
+}
+
 /** One card from the journey's library, rotating daily. */
 export function cardOfTheDay(journey: Journey, date = new Date()): SupportCard {
   const pool = cardsForJourney(journey);

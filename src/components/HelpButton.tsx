@@ -7,7 +7,7 @@ type Placement = 'aboveBottomNav' | 'top';
 
 const placements: Record<Placement, string> = {
   // App shell: bottom-right, clear of the mobile bottom nav
-  aboveBottomNav: 'bottom-[calc(5.5rem+env(safe-area-inset-bottom))] lg:bottom-6',
+  aboveBottomNav: 'bottom-[calc(5.5rem+env(safe-area-inset-bottom))] md:bottom-6',
   // Onboarding: top-right, so it never covers the page's main action
   top: 'top-[max(1rem,env(safe-area-inset-top))] sm:top-6',
 };

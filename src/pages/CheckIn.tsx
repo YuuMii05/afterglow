@@ -153,10 +153,10 @@ function Question({ index, answer, answeredCount, onAnswer, onPrevious, onContin
       <AnimatePresence mode="wait">
         <motion.div
           key={index}
-          initial={{ opacity: 0, x: reduced ? 0 : 20 }}
+          initial={{ opacity: 0, x: reduced ? 0 : 12 }}
           animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: reduced ? 0 : -20 }}
-          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          exit={{ opacity: 0, x: reduced ? 0 : -12 }}
+          transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
         >
           <GlassCard padding="lg">
             <fieldset>

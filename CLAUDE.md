@@ -68,34 +68,38 @@ All content (questions, cards, messages, contacts, prompts) lives in `src/data/`
 
 ### 3.1 Brand palette (primary — must dominate)
 
+Updated by the team on 2026-11-28 (replaces the peach/coral/cream palette from the PDF).
+
 | Name | Hex | Use |
 |---|---|---|
-| Peach | #FBE3D6 | warm backgrounds |
-| Coral | #E8735A | primary buttons, accents |
-| Lavender | #EDE7F6 | cards, secondary surfaces |
-| Cream | #FFF8F1 | main background |
-| Plum | #3B2F3F | text, night mode |
+| Lavender | #C8B6E2 | loss-journey light, selected states, night accent |
+| Lilac | #A98CC3 | accents, icons, rings, glow (never behind small text: ~3:1 with white) |
+| Blush | #F3CBDD | birth-journey warmth, glows |
+| Pearl | #F8F4F0 | main background |
+| Plum | #624A72 | primary buttons, headings, active nav (white text ≈ 7.7:1) |
+
+Derived for readability: body text deep plum #3F2E4B, muted text #6A5579, night background #221A29.
 
 ### 3.2 Atmospheric colours (lighting, glow, reflections only)
 
-Luminous lavender #C8B8F2 · Icy blue #BCE9F5 · Pearl #F4F0FA · Mauve #B9A6C5 · Pink glow #F5BFD2
+Tints of the palette (e.g. #EFE6F5, #F8E3EC, #E2D6F0) plus a faint ice #D5E6F5 inside holographic rims only.
 
 ### 3.3 Rules
 
-- Backgrounds: cream→peach, lavender→pink, soft plum (night). Subtle radial light behind key elements. No flat white pages.
+- Backgrounds: pearl→blush, pearl→lavender, deep plum (night). Subtle radial light behind key elements. No flat white pages.
 - Typography: Poppins (headings) + Nunito (body), large comfortable sizes, generous line height, readable for tired eyes. Minimum body 16px on mobile.
 - Glassmorphism: semi-transparent surfaces, backdrop blur, thin luminous borders, soft shadows, consistent radius (pick 2 radius values and stick to them). Text must always meet WCAG AA contrast — add a solid-enough backing behind text.
-- Consistent spacing scale, one button system (primary coral, secondary glass, ghost, danger), one card system.
+- Consistent spacing scale, one button system (primary plum, secondary glass, ghost, danger), one card system.
 - Warm, feminine, peaceful. Not dark sci-fi.
 
 ### 3.4 Journey themes (switch smoothly with a soft glow transition)
 
-- **Birth:** peach, coral, cream; warm gradients; soft rounded shapes; baby content allowed when relevant, never excessive.
-- **Loss:** lavender, mauve, cream; reflective; botanical illustrations (leaves, stars, light). **No baby images or illustrations, no pregnancy countdowns, no congratulatory language.**
+- **Birth:** pearl warming into blush, plum accents; warm gradients; soft rounded shapes; baby content allowed when relevant, never excessive.
+- **Loss:** pearl into lavender, lilac accents; reflective; botanical illustrations (leaves, stars, light). **No baby images or illustrations, no pregnancy countdowns, no congratulatory language.**
 
 ### 3.5 Night mode
 
-Dark plum backgrounds, muted coral, soft lavender, dimmed glow. Never pure black.
+Deep plum backgrounds, blush (birth) or lavender (loss) accents, dimmed glow. Never pure black.
 
 ---
 

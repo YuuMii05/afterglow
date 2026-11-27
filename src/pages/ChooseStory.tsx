@@ -3,6 +3,7 @@ import { ArrowLeft, Check } from 'lucide-react';
 import { useId, useState, type KeyboardEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/Button';
+import { Stepper } from '../components/Stepper';
 import { BotanicalArt, SunriseArt } from '../components/Illustrations';
 import { useApp } from '../context/AppContext';
 import strings from '../data/strings.json';
@@ -42,6 +43,7 @@ export default function ChooseStory() {
       <Button variant="ghost" onClick={() => navigate(routes.welcome)} icon={<ArrowLeft className="h-5 w-5" aria-hidden />} className="-ml-3 mb-6">
         {s.back}
       </Button>
+      <Stepper current={1} />
       <h1 className="text-3xl font-semibold sm:text-4xl">{s.heading}</h1>
       <p className="mt-3 max-w-2xl text-lg text-muted">{s.text}</p>
 
@@ -54,7 +56,7 @@ export default function ChooseStory() {
           title={s.birthTitle}
           text={s.birthText}
           art={<SunriseArt className="h-28 w-auto" />}
-          tint="from-peach to-cream"
+          tint="from-tint-blush to-pearl"
         />
         <StoryCard
           id="story-loss"
@@ -64,7 +66,7 @@ export default function ChooseStory() {
           title={s.lossTitle}
           text={s.lossText}
           art={<BotanicalArt className="h-28 w-auto" />}
-          tint="from-lavender to-atmo-pearl"
+          tint="from-tint-lavender to-pearl"
         />
       </div>
 
@@ -128,18 +130,18 @@ function StoryCard({ id, selected, tabbable, onSelect, title, text, art, tint }:
       whileTap={reduced ? undefined : { scale: 0.99 }}
       animate={{ scale: selected && !reduced ? 1.01 : 1 }}
       className={`relative overflow-hidden rounded-card border-2 bg-gradient-to-br ${tint} p-6 text-left shadow-glass transition-shadow sm:p-8 ${
-        selected ? 'border-coral shadow-lift' : 'border-white/60 hover:shadow-lift'
+        selected ? 'border-plum shadow-lift' : 'border-white/60 hover:shadow-lift'
       }`}
     >
       {selected && (
-        <span className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full bg-coral-deep text-white">
+        <span className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full bg-plum text-white">
           <Check className="h-5 w-5" aria-hidden />
         </span>
       )}
       <div className="mb-5 flex justify-center">{art}</div>
       {/* Story cards keep their light tint in night mode, so text uses the fixed plum colour */}
-      <h2 className="font-heading text-xl font-semibold text-plum">{title}</h2>
-      <p className="mt-2 text-[#5E4F62]">{text}</p>
+      <h2 className="font-heading text-xl font-semibold text-plum-deep">{title}</h2>
+      <p className="mt-2 text-[#5A4867]">{text}</p>
     </motion.button>
   );
 }

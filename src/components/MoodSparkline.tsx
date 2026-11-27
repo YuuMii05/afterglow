@@ -16,8 +16,8 @@ export function MoodSparkline({ moods }: { moods: MoodEntry[] }) {
         <AreaChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 8 }}>
           <defs>
             <linearGradient id="mood-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#C8B8F2" stopOpacity={0.6} />
-              <stop offset="1" stopColor="#F5BFD2" stopOpacity={0.05} />
+              <stop offset="0" stopColor="#C8B6E2" stopOpacity={0.6} />
+              <stop offset="1" stopColor="#F3CBDD" stopOpacity={0.05} />
             </linearGradient>
           </defs>
           <XAxis dataKey="date" hide />
@@ -29,10 +29,10 @@ export function MoodSparkline({ moods }: { moods: MoodEntry[] }) {
           <Area
             type="monotone"
             dataKey="level"
-            stroke="#E8735A"
+            stroke="#A98CC3"
             strokeWidth={2.5}
             fill="url(#mood-fill)"
-            dot={{ r: 3.5, fill: '#E8735A', strokeWidth: 0 }}
+            dot={{ r: 3.5, fill: '#624A72', strokeWidth: 0 }}
             isAnimationActive={!reduced}
           />
         </AreaChart>
