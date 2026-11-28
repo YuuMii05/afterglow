@@ -19,6 +19,7 @@ import Result from './pages/Result';
 import Safety from './pages/Safety';
 import SayItForMe from './pages/SayItForMe';
 import Settings from './pages/Settings';
+import Talk from './pages/Talk';
 import Welcome from './pages/Welcome';
 
 function ThemedRoutes() {
@@ -43,6 +44,7 @@ function ThemedRoutes() {
             <Route path={routes.result} element={<Result />} />
             <Route path={routes.cards} element={<Cards />} />
             <Route path={`${routes.cards}/:id`} element={<CardDetail />} />
+            <Route path={routes.talk} element={<Talk />} />
             <Route path={routes.sayit} element={<SayItForMe />} />
             <Route path={routes.memory} element={<Memory />} />
             <Route path={routes.help} element={<GetHelp />} />

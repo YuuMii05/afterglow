@@ -22,5 +22,5 @@ export function markWebGLUnavailable(): void {
 
 /** Phones and tablets get the light version of the scene. */
 export function isLowPowerDevice(): boolean {
-  return window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768 || (navigator.hardwareConcurrency ?? 8) <= 4;
+  return window.matchMedia('(pointer: coarse)').matches || Math.min(window.innerWidth, document.getElementById('root')?.clientWidth ?? Infinity) < 768 || (navigator.hardwareConcurrency ?? 8) <= 4;
 }

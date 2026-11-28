@@ -15,6 +15,7 @@
     "cards": "Supportive cards",
     "cardsShort": "Cards",
     "sayit": "Say it for me",
+    "talk": "Talk it through",
     "memory": "Memory space",
     "help": "Get help",
     "settings": "Settings",
@@ -144,6 +145,7 @@
     "helpTitle": "You don't have to handle everything alone.",
     "helpText": "See who you can reach out to, from your midwife or doctor to emergency help.",
     "helpButton": "Find support",
+    "talkButton": "Talk it through",
     "journeyTitle": "My journey",
     "journeyEmpty": "Your moods will appear here once you start saving them.",
     "journeyButton": "View my journey"
@@ -205,6 +207,21 @@
       "tell": "Tell someone how I feel",
       "summary": "View my summary"
     }
+  },
+  "talk": {
+    "heading": "Talk it through",
+    "intro": "A gentle guide to help you notice how you're feeling and find a next step.",
+    "disclaimer": "This guide uses pre-written messages. It isn't a person, can't understand free text and can't give medical advice. Nothing you choose here leaves this device, and the conversation isn't saved.",
+    "restart": "Start over",
+    "logLabel": "Conversation",
+    "choicesLabel": "Your choices",
+    "you": "You",
+    "guide": "Guide",
+    "inputLabel": "In your own words",
+    "save": "Save to my private journal",
+    "dontSave": "Don't save",
+    "savedToast": "Saved to your journal",
+    "journalPrompt": "Written in Talk it through"
   },
   "safety": {
     "heading": "You deserve support right now.",

@@ -1,0 +1,223 @@
+{
+  "_note": "Scripted guide: every message is pre-written. Nothing is generated and nothing is sent anywhere. Text can be a string, or { \"birth\": ..., \"loss\": ... } for journey-specific wording. Should be reviewed by a professional before real use.",
+  "start": "start",
+  "next": [
+    {
+      "label": "Write it down in my own words",
+      "goto": "write"
+    },
+    {
+      "label": "Find the words to tell someone",
+      "route": "/say-it"
+    },
+    {
+      "label": "Read something that might help",
+      "route": "/cards"
+    },
+    {
+      "label": "See who I can talk to",
+      "route": "/help"
+    },
+    {
+      "label": "Talk about something else",
+      "goto": "again"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "says": [
+        "Hi. This is a quiet space to sort through how you're feeling.",
+        "I'm not a person, so instead of reading what you type, I'll offer you some choices and help you find a next step that feels right.",
+        "How are you feeling right now?"
+      ],
+      "options": [
+        {
+          "label": "Sad or low",
+          "goto": "low"
+        },
+        {
+          "label": "Anxious or on edge",
+          "goto": "anxious"
+        },
+        {
+          "label": "Exhausted",
+          "goto": "tired"
+        },
+        {
+          "label": "Alone",
+          "goto": "lonely"
+        },
+        {
+          "label": "Angry or frustrated",
+          "goto": "angry"
+        },
+        {
+          "label": "Numb, or I'm not sure",
+          "goto": "numb"
+        },
+        {
+          "label": "I'm okay, just checking in",
+          "goto": "okay"
+        },
+        {
+          "label": "I'm having thoughts of hurting myself",
+          "route": "/safety",
+          "urgent": true
+        }
+      ]
+    },
+    "again": {
+      "says": [
+        "Of course. How are you feeling now?"
+      ],
+      "optionsFrom": "start"
+    },
+    "low": {
+      "says": [
+        {
+          "birth": "Thank you for telling me. Feeling low after having a baby is something many women go through, even when everyone expects you to be happy. It doesn't make you a bad mother.",
+          "loss": "Thank you for telling me. Sadness after a loss can come in waves, sometimes when you least expect it. There's no right way to grieve, and no timeline you have to follow."
+        },
+        "If these feelings stay with you, or keep getting heavier, it's worth telling your midwife or doctor. You don't have to wait until it feels serious.",
+        "What would help most right now?"
+      ],
+      "options": [
+        {
+          "label": "Take the weekly check-in",
+          "route": "/checkin"
+        }
+      ],
+      "withNext": true
+    },
+    "anxious": {
+      "says": [
+        "Feeling on edge is exhausting, and it makes sense that it's hard right now.",
+        "Would you like to slow down for a moment together?"
+      ],
+      "options": [
+        {
+          "label": "Try a slow breath with me",
+          "goto": "breathe"
+        }
+      ],
+      "withNext": true
+    },
+    "breathe": {
+      "says": [
+        "Find a position that feels comfortable. You can keep your eyes open.",
+        "Breathe in slowly through your nose while you count to four.",
+        "Now breathe out gently through your mouth while you count to six.",
+        "Try that a few more times, at your own pace. If it doesn't feel right, you can stop at any time.",
+        "How was that? What would you like to do next?"
+      ],
+      "withNext": true
+    },
+    "tired": {
+      "says": [
+        {
+          "birth": "Exhaustion makes everything feel heavier. Looking after a baby with very little sleep is hard, and needing rest is not a failure.",
+          "loss": "Grief is tiring, in your body as well as your mind. It's okay if you need more rest than usual right now."
+        },
+        {
+          "birth": "Asking someone to take over for a couple of hours so you can sleep is a reasonable thing to ask for.",
+          "loss": "Asking someone to help with everyday things for a while is a reasonable thing to ask for."
+        },
+        "What would help most right now?"
+      ],
+      "options": [
+        {
+          "label": "Ask someone for a break",
+          "route": "/say-it"
+        }
+      ],
+      "withNext": true
+    },
+    "lonely": {
+      "says": [
+        "Feeling alone with all of this is really hard.",
+        {
+          "birth": "Even with people around, it can feel like no one quite sees how you're doing. Telling one person you trust how you really feel can be a first step.",
+          "loss": "Others may not know what to say, or may not realise how much you're still carrying. Telling one person you trust how you really feel can be a first step."
+        },
+        "What would help most right now?"
+      ],
+      "withNext": true
+    },
+    "angry": {
+      "says": [
+        "Anger and frustration are normal feelings too. They often show up when we're exhausted, hurting or not getting the support we need.",
+        "You're allowed to feel this way. Putting it into words, for yourself or for someone else, can take some of the pressure off.",
+        "What would help most right now?"
+      ],
+      "withNext": true
+    },
+    "numb": {
+      "says": [
+        "Sometimes feelings are hard to name, or it feels like there's nothing there at all. That's okay too.",
+        "If feeling numb or disconnected goes on for a while, it's worth mentioning to your midwife or doctor.",
+        "Would any of these help?"
+      ],
+      "options": [
+        {
+          "label": "Take the weekly check-in",
+          "route": "/checkin"
+        }
+      ],
+      "withNext": true
+    },
+    "okay": {
+      "says": [
+        "I'm glad to hear it. Days that feel okay matter too.",
+        "You can note today's mood on the home page, so you can look back on how things change over time."
+      ],
+      "options": [
+        {
+          "label": "Note today's mood",
+          "route": "/"
+        },
+        {
+          "label": "Write something down",
+          "goto": "write"
+        },
+        {
+          "label": "Talk about something else",
+          "goto": "again"
+        }
+      ]
+    },
+    "write": {
+      "says": [
+        "Write whatever you'd like, in your own words. There's no right or wrong way to put it.",
+        "If you choose to save it, it goes into your private journal on this device. Nothing is sent anywhere, and I won't read or reply to what you write."
+      ],
+      "input": true
+    },
+    "saved": {
+      "says": [
+        "Saved to your private journal. You can find it in Memory space whenever you want.",
+        "What would you like to do next?"
+      ],
+      "options": [
+        {
+          "label": "Open my journal",
+          "route": "/memory"
+        },
+        {
+          "label": "Talk about something else",
+          "goto": "again"
+        }
+      ]
+    },
+    "notSaved": {
+      "says": [
+        "That's okay. Sometimes just writing it is enough. What would you like to do next?"
+      ],
+      "options": [
+        {
+          "label": "Talk about something else",
+          "goto": "again"
+        }
+      ]
+    }
+  }
+}

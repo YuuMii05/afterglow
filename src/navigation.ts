@@ -1,4 +1,4 @@
-import { BookHeart, ClipboardCheck, Feather, Home, LifeBuoy, MessageCircleHeart, Settings, TrendingUp, type LucideIcon } from 'lucide-react';
+import { BookHeart, ClipboardCheck, Feather, Home, LifeBuoy, MessageCircleHeart, MessagesSquare, Settings, TrendingUp, type LucideIcon } from 'lucide-react';
 import strings from './data/strings.json';
 
 export interface NavItem {
@@ -26,6 +26,7 @@ export const routes = {
   safety: '/safety',
   cards: '/cards',
   sayit: '/say-it',
+  talk: '/talk',
   memory: '/memory',
   help: '/help',
   settings: '/settings',
@@ -37,6 +38,7 @@ const home: NavItem = { to: routes.home, label: n.home, icon: Home };
 const checkin: NavItem = { to: routes.checkin, label: n.checkin, short: n.checkinShort, icon: ClipboardCheck };
 const journey: NavItem = { to: routes.journey, label: n.journey, short: n.journeyShort, icon: TrendingUp };
 const cards: NavItem = { to: routes.cards, label: n.cards, short: n.cardsShort, icon: BookHeart };
+const talk: NavItem = { to: routes.talk, label: n.talk, icon: MessagesSquare };
 const sayit: NavItem = { to: routes.sayit, label: n.sayit, icon: MessageCircleHeart };
 const help: NavItem = { to: routes.help, label: n.help, icon: LifeBuoy };
 const memory: NavItem = { to: routes.memory, label: n.memory, icon: Feather };
@@ -46,7 +48,7 @@ const settings: NavItem = { to: routes.settings, label: n.settings, icon: Settin
 export const navGroups: NavGroup[] = [
   { id: 'today', label: n.groups.today, items: [home, checkin] },
   { id: 'understand', label: n.groups.understand, items: [journey, cards] },
-  { id: 'connect', label: n.groups.connect, items: [sayit, help] },
+  { id: 'connect', label: n.groups.connect, items: [talk, sayit, help] },
   { id: 'you', label: n.groups.you, items: [memory, settings] },
 ];
 

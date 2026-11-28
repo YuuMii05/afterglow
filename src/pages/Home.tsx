@@ -84,9 +84,12 @@ export default function Home() {
               <p className="mt-1 text-muted">{s.helpText}</p>
             </div>
           </div>
-          <Button to={routes.help} className="flex-none">
-            {s.helpButton}
-          </Button>
+          <div className="flex flex-none flex-wrap gap-3">
+            <Button to={routes.talk} variant="secondary">
+              {s.talkButton}
+            </Button>
+            <Button to={routes.help}>{s.helpButton}</Button>
+          </div>
         </GlassCard>
       </div>
     </div>
