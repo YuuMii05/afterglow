@@ -212,7 +212,9 @@
     "title": "Demo mode — fictional data",
     "switchTo": "Switch to",
     "trySafety": "Try the safety screen",
-    "exit": "Exit demo"
+    "trySafetyShort": "Safety screen",
+    "exit": "Exit demo",
+    "exitShort": "Exit"
   },
   "talk": {
     "heading": "Talk it through",

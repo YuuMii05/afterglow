@@ -76,7 +76,7 @@ export default function Home() {
         <CheckinCard className="lg:col-span-2" />
         <CardOfTheDay journey={journey} className="lg:col-span-2" />
         <JourneyPreview className="lg:col-span-3" />
-        <GlassCard className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between lg:col-span-5">
+        <GlassCard className="flex flex-col gap-4 lg:col-span-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-3">
             <LifeBuoy className="mt-1 h-6 w-6 flex-none text-accent" aria-hidden />
             <div>

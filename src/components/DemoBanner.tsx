@@ -23,7 +23,7 @@ export function DemoBanner() {
             {current.name}, {current.label.toLowerCase()}
           </span>
         </p>
-        <div className="flex flex-wrap items-center gap-1">
+        <div className="-ml-3 flex flex-wrap items-center gap-1 sm:ml-0">
           {demoProfiles
             .filter((p) => p.id !== current.id)
             .map((p) => (
@@ -33,11 +33,13 @@ export function DemoBanner() {
             ))}
           <Link to={routes.safety} className={`${chip} hover:bg-white/10`}>
             <ShieldAlert className="h-4 w-4" aria-hidden />
-            {s.trySafety}
+            <span className="sm:hidden">{s.trySafetyShort}</span>
+            <span className="hidden sm:inline">{s.trySafety}</span>
           </Link>
           <button type="button" onClick={exitDemo} className={`${chip} bg-pearl text-plum-deep hover:bg-white`}>
             <LogOut className="h-4 w-4" aria-hidden />
-            {s.exit}
+            <span className="sm:hidden">{s.exitShort}</span>
+            <span className="hidden sm:inline">{s.exit}</span>
           </button>
         </div>
       </div>

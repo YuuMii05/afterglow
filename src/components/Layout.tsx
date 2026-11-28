@@ -28,7 +28,7 @@ export function Layout() {
             type="button"
             onClick={() => setMenuOpen(true)}
             aria-expanded={menuOpen}
-            className="-ml-2 inline-flex min-h-[44px] items-center gap-2 rounded-soft px-2 font-heading font-medium text-ink hover:bg-surface-strong/70"
+            className="-ml-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-soft px-2 font-heading font-medium text-ink hover:bg-surface-strong/70"
           >
             <Menu className="h-6 w-6" aria-hidden />
             <span className="sr-only">{strings.nav.menu}</span>
