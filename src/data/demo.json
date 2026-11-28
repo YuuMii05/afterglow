@@ -1,0 +1,41 @@
+{
+  "_note": "Fictional demo profiles for showing Afterglow. Dates are relative to today. Never mixed with real data.",
+  "profiles": [
+    {
+      "id": "sarah",
+      "name": "Sarah",
+      "journey": "birth",
+      "label": "Birth journey · gave birth 6 weeks ago",
+      "daysSinceEvent": 42,
+      "moods": [
+        [3, ["Tired"]], [3, []], [2, ["Tired", "Anxious"]], null, [3, ["Okay"]], [2, ["Overwhelmed by the baby"]], [2, ["Tired"]],
+        [3, []], [4, ["Hopeful"]], [3, ["Tired"]], [2, ["Lonely"]], [2, ["Anxious", "Tired"]], null, [2, ["Overwhelmed by the baby"]],
+        [1, ["Tired", "Lonely"]], [2, ["Anxious"]], [2, []], [1, ["Overwhelmed by the baby", "Tired"]], [2, ["Lonely"]], [3, ["Okay"]], [2, ["Tired"]]
+      ],
+      "checkin": { "daysAgo": 1, "itemScores": [2, 1, 2, 2, 1, 2, 2, 1, 1, 0] },
+      "journal": [
+        { "daysAgo": 4, "text": "Another night with almost no sleep. Everyone keeps saying how lucky I am, and I nod, but I feel like I'm watching my life through glass." }
+      ],
+      "remembrance": []
+    },
+    {
+      "id": "lina",
+      "name": "Lina",
+      "journey": "loss",
+      "label": "Loss journey · loss 3 weeks ago",
+      "daysSinceEvent": 21,
+      "moods": [
+        [1, ["Difficult day"]], [1, ["Difficult day", "Tired"]], [2, ["Lonely"]], [2, []], null, [2, ["Tired"]], [1, ["Difficult day"]],
+        [2, ["Lonely"]], [3, []], [2, ["Anxious"]], [3, ["Okay"]], null, [2, ["Difficult day"]], [3, ["Hopeful"]],
+        [3, []], [2, ["Tired"]], [3, ["Okay"]], [2, ["Difficult day"]], [3, []], [4, ["Hopeful"]], [3, ["Okay"]]
+      ],
+      "checkin": null,
+      "journal": [
+        { "daysAgo": 2, "text": "A friend asked if I was 'feeling better now'. I didn't know what to say. Some days are lighter, but it hasn't gone anywhere." }
+      ],
+      "remembrance": [
+        { "name": "Our little star", "words": "You were here, and you were loved. We think of you every day.", "symbol": "star", "remind": false }
+      ]
+    }
+  ]
+}

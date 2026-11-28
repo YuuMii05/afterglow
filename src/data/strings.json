@@ -43,7 +43,6 @@
     "begin": "Begin your journey",
     "how": "How Afterglow works",
     "explore": "Explore the experience",
-    "exploreSoon": "Soon",
     "disclaimer": "Afterglow is not a doctor. It cannot diagnose or treat mental-health conditions.",
     "menuLabel": "Welcome menu",
     "slidesTitle": "How Afterglow works",
@@ -207,6 +206,13 @@
       "tell": "Tell someone how I feel",
       "summary": "View my summary"
     }
+  },
+  "demo": {
+    "label": "Demo mode",
+    "title": "Demo mode — fictional data",
+    "switchTo": "Switch to",
+    "trySafety": "Try the safety screen",
+    "exit": "Exit demo"
   },
   "talk": {
     "heading": "Talk it through",

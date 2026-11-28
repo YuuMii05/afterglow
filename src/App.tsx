@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { DemoBanner } from './components/DemoBanner';
 import { BareLayout, Layout } from './components/Layout';
 import { RouteGuard } from './components/RouteGuard';
 import { ToastProvider } from './components/Toast';
@@ -27,6 +28,7 @@ function ThemedRoutes() {
   return (
     <>
       {glowKey > 0 && <div key={glowKey} className="theme-glow" aria-hidden />}
+      <DemoBanner />
       <RouteGuard>
         <Routes>
           <Route element={<BareLayout />}>

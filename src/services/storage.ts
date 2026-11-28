@@ -11,7 +11,19 @@ const PREFIX: Record<Namespace, string> = {
   demo: 'afterglow-demo:',
 };
 
-let active: Namespace = 'real';
+/** sessionStorage key holding the demo profile id while demo mode is on (cleared when the tab closes). */
+export const DEMO_SESSION_KEY = 'afterglow:demo-session';
+
+function demoSession(): string | null {
+  try {
+    return window.sessionStorage.getItem(DEMO_SESSION_KEY);
+  } catch {
+    return null;
+  }
+}
+
+// Demo mode survives a reload of the same tab, but never leaks into a new visit
+let active: Namespace = demoSession() ? 'demo' : 'real';
 
 export function setNamespace(ns: Namespace) {
   active = ns;

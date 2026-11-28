@@ -12,6 +12,7 @@ import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { useViewportHeight } from '../hooks/useViewportHeight';
 import { routes } from '../navigation';
+import { startDemo } from '../services/demo';
 import { fill } from '../services/format';
 
 const s = strings.welcome;
@@ -130,13 +131,10 @@ function WelcomeMenu({ onHow, showLogo = true }: { onHow: () => void; showLogo?:
             </button>
           </li>
           <li>
-            {/* Demo mode is built in Phase 5; shown disabled so it never looks like a working button */}
-            <button type="button" disabled aria-describedby="explore-soon" className={`${itemClass} cursor-not-allowed text-muted/60`}>
+            {/* Demo mode: fictional profiles, kept apart from real data */}
+            <button type="button" onClick={() => startDemo('sarah')} className={`${itemClass} text-muted hover:bg-surface-strong/70 hover:text-ink`}>
               <Sparkles className="h-5 w-5 flex-none" aria-hidden />
               {s.explore}
-              <span id="explore-soon" className="ml-auto rounded-full bg-surface-strong px-2 py-0.5 text-xs font-semibold text-muted">
-                {s.exploreSoon}
-              </span>
             </button>
           </li>
         </ul>

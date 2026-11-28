@@ -11,8 +11,10 @@
       // Apply journey / night / discreet before first paint to avoid a theme flash.
       (function () {
         try {
-          var p = JSON.parse(localStorage.getItem('afterglow:profile') || '{}');
-          var s = JSON.parse(localStorage.getItem('afterglow:settings') || '{}');
+          // Demo mode (per tab) reads the separate demo namespace
+          var ns = sessionStorage.getItem('afterglow:demo-session') ? 'afterglow-demo:' : 'afterglow:';
+          var p = JSON.parse(localStorage.getItem(ns + 'profile') || '{}');
+          var s = JSON.parse(localStorage.getItem(ns + 'settings') || '{}');
           var mode = s.themeMode || 'system';
           var night = mode === 'night' || (mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
           var root = document.documentElement;
