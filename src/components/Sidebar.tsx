@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import strings from '../data/strings.json';
 import { useReducedMotion } from '../hooks/useReducedMotion';
@@ -61,6 +61,15 @@ export function Sidebar() {
 
 /** Slide-in version of the sidebar for phones. */
 export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
+  return (
+    <Drawer open={open} onClose={onClose} label={strings.nav.mainLabel}>
+      <NavContent onNavigate={onClose} />
+    </Drawer>
+  );
+}
+
+/** Left slide-in panel for phones, with the logo and a close button. */
+export function Drawer({ open, onClose, label, children }: { open: boolean; onClose: () => void; label: string; children: ReactNode }) {
   const reduced = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
@@ -73,7 +82,10 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onCloseRef.current();
     document.addEventListener('keydown', onKey);
-    requestAnimationFrame(() => panelRef.current?.querySelector<HTMLElement>('a[aria-current="page"], a')?.focus());
+    requestAnimationFrame(() => {
+      const panel = panelRef.current;
+      (panel?.querySelector<HTMLElement>('a[aria-current="page"]') ?? panel?.querySelector<HTMLElement>('nav a, nav button:not([disabled])'))?.focus();
+    });
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
@@ -86,7 +98,7 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
             ref={panelRef}
             role="dialog"
             aria-modal="true"
-            aria-label={strings.nav.mainLabel}
+            aria-label={label}
             className="absolute inset-y-0 left-0 flex w-[min(20rem,85vw)] flex-col rounded-r-card border-r border-line/60 bg-surface-strong p-4 shadow-lift"
             initial={{ x: reduced ? 0 : '-100%', opacity: reduced ? 0 : 1 }}
             animate={{ x: 0, opacity: 1 }}
@@ -104,7 +116,7 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
                 <X className="h-5 w-5" aria-hidden />
               </button>
             </div>
-            <NavContent onNavigate={onClose} />
+            {children}
           </motion.div>
         </div>
       )}
