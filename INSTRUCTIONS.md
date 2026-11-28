@@ -1,4 +1,4 @@
-# AFTERGLOW — Project Instructions (CLAUDE.md)
+# AFTERGLOW — Project Instructions
 
 ## 0. How to work on this project (READ FIRST)
 

@@ -6,7 +6,7 @@ A gentle, private companion for women in the months after childbirth or pregnanc
 Afterglow notices, names and connects. It is **not a medical device** and never diagnoses or treats.
 
 Built for Midnight Minds 2026 (Direction 01: Mental health and well-being).
-Product specification: [`docs/Afterglow_detailed.pdf`](docs/Afterglow_detailed.pdf). Build instructions: [`CLAUDE.md`](CLAUDE.md).
+Product specification: [`docs/Afterglow_detailed.pdf`](docs/Afterglow_detailed.pdf). Build instructions: [`INSTRUCTIONS.md`](INSTRUCTIONS.md).
 
 ## Run it
 
@@ -19,7 +19,7 @@ npm run test    # scoring unit tests (from Phase 2)
 
 ## Status
 
-Built in phases (see `CLAUDE.md` §21).
+Built in phases (see `INSTRUCTIONS.md` §21).
 
 - [x] **Phase 1, Foundation:** Vite + React + TS + Tailwind, design tokens, self-hosted fonts, theme switching (birth / loss / night, with a soft glow transition), UI kit (Button, GlassCard, Modal, ConfirmDialog, Toast, SegmentedControl, Toggle), app shell (sidebar, bottom nav, floating Get help), AppContext, `storage.ts`, CSS orb.
 - [x] **Phase 2, Core demo flow:** Welcome (+ "How it works"), Choose your story + date, Privacy setup (PBKDF2-hashed PIN, discreet mode), Lock screen, Home (mood tracking, check-in card, card of the day, journey preview, in-app reminder), EPDS check-in (draft/resume, loss-journey notice), `scoring.ts` + 21 Vitest tests, Safety screen (shown first when item 10 ≥ 1), 3 result screens, Get help (verified contacts only), Say it for me (copy / share / WhatsApp / SMS). Glassmorphism with iridescent rims, holographic sheen and aurora background.
