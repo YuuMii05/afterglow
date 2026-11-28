@@ -310,20 +310,27 @@ body::before {
   }
 }
 
-/* Mobile-only build (html.mobile-only): everything lives in a phone-width column.
-   #root is the scroll container and has a transform, so fixed elements (help button,
-   drawers, dialogs, bottom nav) stay inside the column instead of the whole window. */
-.mobile-only #root {
-  position: relative;
-  width: 100%;
-  max-width: 430px;
-  height: 100dvh;
-  margin: 0 auto;
-  overflow-x: hidden;
-  overflow-y: auto;
-  transform: translateZ(0);
-}
+/* Mobile-only build (html.mobile-only).
+   On a phone nothing special happens: the page scrolls normally and fixed bars stay put.
+   On a larger screen the app sits in a phone-width column: #root is a fixed-size box with a
+   transform, so fixed elements (bottom nav, help button, drawers, dialogs) pin to the column,
+   and only the inner .mobile-scroll layer scrolls, so those elements never move with the page. */
 @media (min-width: 480px) {
-  /* On a computer, dim everything outside the phone column */
-  .mobile-only #root { box-shadow: 0 0 0 100vmax rgb(20 12 28 / 0.45), 0 0 60px rgb(0 0 0 / 0.35); }
+  .mobile-only body { overflow: hidden; }
+  .mobile-only #root {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    height: 100dvh;
+    margin: 0 auto;
+    overflow: hidden;
+    transform: translateZ(0);
+    /* Dim everything outside the phone column */
+    box-shadow: 0 0 0 100vmax rgb(20 12 28 / 0.45), 0 0 60px rgb(0 0 0 / 0.35);
+  }
+  .mobile-only .mobile-scroll {
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
 }

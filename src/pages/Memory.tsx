@@ -22,6 +22,7 @@ import {
   type RemembranceEntry,
   type RemembranceSymbol,
 } from '../services/records';
+import { scrollToTop } from '../services/scroll';
 
 const s = strings.memory;
 const inputCls =
@@ -87,7 +88,7 @@ function Journal() {
     setDate(e.date);
     setPrompt(e.prompt);
     setText(e.text);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTop();
   };
 
   return (
@@ -229,7 +230,7 @@ function Remembrance() {
     setWords(e.words);
     setSymbol(e.symbol);
     setRemind(e.remind);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTop();
   };
 
   return (
