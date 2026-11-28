@@ -12,6 +12,7 @@ import { useApp } from '../context/AppContext';
 import moodData from '../data/mood.json';
 import strings from '../data/strings.json';
 import { useJourney } from '../hooks/useJourney';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { routes } from '../navigation';
 import { cardOfTheDay } from '../services/content';
 import { formatDate, todayISO } from '../services/dates';
@@ -29,6 +30,7 @@ function greeting(hour = new Date().getHours()) {
 export default function Home() {
   const journey = useJourney();
   const { settings } = useApp();
+  const wide = useMediaQuery('(min-width: 640px)');
   const latest = getLatestCheckin();
   const checkinDue = latest !== null && latest.nextDue <= todayISO();
   const difficultDates = settings.dateReminders ? upcomingDifficultDates() : [];
@@ -42,7 +44,7 @@ export default function Home() {
           </h1>
           <p className="mt-3 max-w-xl text-lg text-muted">{s.sub}</p>
         </div>
-        <Orb size={120} particles={4} className="hidden flex-none sm:block" />
+        {wide && <Orb size={120} particles={4} className="flex-none" />}
       </header>
 
       {settings.checkinReminder && checkinDue && (

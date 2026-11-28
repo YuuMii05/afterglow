@@ -6,6 +6,7 @@ import { Logo } from '../components/Logo';
 import { Modal } from '../components/Modal';
 import { Orb } from '../components/Orb';
 import strings from '../data/strings.json';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { routes } from '../navigation';
 import { fill } from '../services/format';
@@ -13,6 +14,7 @@ import { fill } from '../services/format';
 const s = strings.welcome;
 
 export default function Welcome() {
+  const wide = useMediaQuery('(min-width: 640px)');
   const [howOpen, setHowOpen] = useState(false);
 
   return (
@@ -30,8 +32,8 @@ export default function Welcome() {
         <div className="relative flex flex-col items-center lg:order-2">
           <div className="holo-beam" aria-hidden />
           <div className="relative z-10">
-            <Orb size={230} particles={8} className="sm:hidden" />
-            <Orb size={320} particles={8} className="hidden sm:block" />
+            {/* One orb sized by breakpoint: a hidden second copy would still open a WebGL context */}
+            <Orb size={wide ? 320 : 230} particles={8} />
           </div>
           <div className="holo-pedestal -mt-6 sm:-mt-8" aria-hidden />
         </div>
