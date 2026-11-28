@@ -408,9 +408,6 @@ Afterglow shows that a well-being companion can be warm, beautiful and genuinely
 > ### Contact
 
 * **YuuMii05** – [GitHub](https://github.com/YuuMii05)
-
-**Collaborators**
-
 * **fetenlachheb2006-ops** – [GitHub](https://github.com/fetenlachheb2006-ops)
 * **mayhfaidhia-lang** – [GitHub](https://github.com/mayhfaidhia-lang)
 
