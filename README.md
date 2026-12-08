@@ -6,6 +6,12 @@
   <b>After the birth. After the loss. There's still light.</b>
 </p>
 
+<h3 align="center">
+  🌐 <a href="https://yuumii05.github.io/afterglow/">Open Afterglow: yuumii05.github.io/afterglow</a>
+</h3>
+
+<p align="center"><i>Works in any browser, on a computer or a phone. Nothing to install.</i></p>
+
 <p align="center">
   <b>Daily Mood • Weekly EPDS Check-in • Talk it Through • Say it for Me • Supportive Cards • Memory Space • Get Help</b>
 </p>
@@ -238,6 +244,10 @@ Afterglow is a **front-end-only** application. There is no backend, no database 
 
 > ### Installation and setup
 
+> **Just want to try it?** Open **https://yuumii05.github.io/afterglow/**, on a computer or a phone. No installation needed. On a phone, use your browser's *Add to Home screen* to install it like an app; it then works offline too.
+
+To run or change the code yourself:
+
 **Prerequisites:** **Node.js 18+** and **npm**. There is no database, API key or `.env` file to set up.
 
 1. **Clone the project**
@@ -251,11 +261,11 @@ Afterglow is a **front-end-only** application. There is no backend, no database 
    npm install
    ```
 
-3. **Start the app**
+3. **Start the app for development**
    ```bash
    npm run dev
    ```
-   Open http://localhost:5173. Changes appear live as you edit.
+   Open the address Vite prints in the terminal. Changes appear live as you edit.
 
 4. **Other commands**
    ```bash
@@ -265,13 +275,7 @@ Afterglow is a **front-end-only** application. There is no backend, no database 
    npm run preview     # serve the production build (test offline mode here)
    ```
 
-5. **Open it on a phone (optional)**
-   ```bash
-   npm run dev -- --host
-   ```
-   Then open the "Network" address Vite prints, from a phone on the same Wi-Fi. If the phone can't connect, allow port 5173 through the computer's firewall.
-
-> **Note on offline mode:** the service worker only runs in the production build (`npm run build` then `npm run preview`). In `npm run dev`, the app needs the dev server running.
+5. **Publishing:** every push to `main` builds the app and publishes it to GitHub Pages automatically (`.github/workflows/deploy.yml`). The live site updates about a minute later.
 
 ---
 
