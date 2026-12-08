@@ -7,7 +7,7 @@
 </p>
 
 <h3 align="center">
-  🌐 <a href="https://yuumii05.github.io/afterglow/">Open Afterglow: yuumii05.github.io/afterglow</a>
+  <a href="https://yuumii05.github.io/afterglow/">Open Afterglow: yuumii05.github.io/afterglow</a>
 </h3>
 
 <p align="center"><i>Works in any browser, on a computer or a phone. Nothing to install.</i></p>
