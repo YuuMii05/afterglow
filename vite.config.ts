@@ -6,8 +6,11 @@ export default defineConfig(({ mode }) => {
   // The mobile project sets VITE_MOBILE_ONLY=true in its .env; it installs under its own name
   const mobileOnly = loadEnv(mode, process.cwd()).VITE_MOBILE_ONLY === 'true';
   const name = mobileOnly ? 'Afterglow Mobile' : 'Afterglow';
+  // GitHub Pages serves the site from /afterglow/; locally it stays at /
+  const base = process.env.BASE_PATH ?? '/';
 
   return {
+    base,
     plugins: [
       react(),
       VitePWA({
@@ -18,8 +21,8 @@ export default defineConfig(({ mode }) => {
           short_name: name,
           description: 'A gentle, private companion after childbirth or pregnancy loss.',
           lang: 'en',
-          start_url: '/',
-          scope: '/',
+          start_url: base,
+          scope: base,
           display: 'standalone',
           orientation: mobileOnly ? 'portrait' : 'any',
           theme_color: '#F8F4F0',
@@ -33,7 +36,7 @@ export default defineConfig(({ mode }) => {
         workbox: {
           // Everything is local, so the whole app works offline after the first visit
           globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
-          navigateFallback: '/index.html',
+          navigateFallback: `${base}index.html`,
           // The 3D scene chunk is large; still cache it so the orb works offline too
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         },

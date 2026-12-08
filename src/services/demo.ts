@@ -85,6 +85,9 @@ function seed(p: DemoData) {
   storage.write('remembrance', remembrance);
 }
 
+/** App paths are root-relative; prefix them with the deploy base (e.g. /afterglow on GitHub Pages). */
+const withBase = (path: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + path;
+
 export function startDemo(id: string, to = '/') {
   const p = PROFILES.find((x) => x.id === id) ?? PROFILES[0];
   try {
@@ -93,7 +96,7 @@ export function startDemo(id: string, to = '/') {
     // Without sessionStorage demo mode lasts until the next reload
   }
   seed(p);
-  window.location.assign(to);
+  window.location.assign(withBase(to));
 }
 
 /** Leaves demo mode: removes all demo data and goes back to the real app, exactly as it was. */
@@ -105,5 +108,5 @@ export function exitDemo() {
     // nothing to remove
   }
   storage.setNamespace('real');
-  window.location.assign('/');
+  window.location.assign(withBase('/'));
 }
